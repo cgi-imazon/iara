@@ -1,0 +1,16 @@
+iara
+Plataforma aberta de IA para a fiscalização ambiental, feita para as
+instituições públicas da Amazônia.
+
+Copyright 2026 Instituto do Homem e Meio Ambiente da Amazônia (Imazon)
+
+Autores do código, pela Moiru (https://moiru.ai):
+  Flávio Nakasato (https://github.com/flavionakasato)
+  Guilherme Felitti (https://github.com/gfelitti)
+
+Desenvolvido para o Imazon, com financiamento do Fundo Vale.
+Contato: app.iara@imazon.org.br
+
+As imagens de fundo da tela de entrada contêm Sentinel-2 cloudless
+(https://s2maps.eu), da EOX IT Services GmbH, com dados Copernicus
+Sentinel modificados (2020), sob licença CC BY 4.0.
