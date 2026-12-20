@@ -1,0 +1,2324 @@
+:root {
+  /* Design system B3, "Colete de campo" (02/12/2026; app/src/tema.ts e
+     uxui/redesign-iara/b3-colete-de-campo.html). Substitui o "Orvalho da Mata":
+     sai o papel osso e todo laranja; entram o quase branco neutro, os verdes do
+     kit da Iara, o azul-aço para pendência e o verde-limão de colete nas
+     chamadas. Medida contra o fundo em que aparece, mirando AAA (7:1) no que
+     carrega informação; piso legal é 4,5:1 (eMAG Recomendação 28). */
+  --tinta: #1f3d33; /* verde do kit: 11,1:1 no fundo, 11,8:1 no papel */
+  --suave: #425048; /* 8:1 no fundo, 8,5:1 no papel, 7,3:1 na caixa */
+  --fundo: #f7f8f6; /* quase branco neutro (superficie) */
+  --papel: #ffffff;
+  --caixa: #eceeea; /* campo de entrada, chip, caixa embutida (superficieBaixa) */
+  --regua: #d3d7d2; /* contorno */
+  --floresta: #2e5446; /* primaria, só preenchimento e borda; branco sobre ela dá 8,5:1 */
+  --floresta-profunda: #274a3f; /* o verde de texto: 9,2:1 no fundo, 8,4:1 na caixa */
+  --atencao: #3b5b8c; /* azul-aço: fila, pendência, rascunho; acento e contorno (6,4:1 no fundo) */
+  --vermelho: #7a2a1c; /* texto de erro: 9,1:1 no fundo; o tijolo #A03B28 (6,3:1) fica para preenchimento */
+  --atencao-texto: #2b4670; /* atenção em texto: 8,9:1 no fundo */
+  --azul: #1f4b73; /* 8,5:1 no fundo; referência e vínculo */
+  --chamada: #c6de3a; /* verde-limão de colete: só fundo de chamada principal, sempre com --tinta-chamada */
+  --tinta-chamada: #13271f; /* 10,4:1 sobre a chamada */
+
+  /* Escala tipográfica do padrão gov.br: base 16px, razão 1,125 (Major Second),
+     entrelinha 1,5 em texto corrido (USWDS). */
+  --texto-base: 16px;
+  --texto-p: 14.2px;
+  --texto-pp: 12.6px;
+  --toque: 48px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  /* Tipografia do tema Orvalho da Mata: Mulish no corpo e na interface,
+     'Roboto Slab' em título e nome próprio, Geist Mono no dado. */
+  font-family: 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+}
+
+/* 'Roboto Slab' é só título e nome próprio (tema.ts). Os h3 deste arquivo são
+   rótulo de seção em caixa alta e ficam na Mulish; peso 600 espelha o
+   serifSemi do aplicativo. */
+h1,
+h2,
+.topo-marca .marca,
+.balao strong {
+  font-family: 'Roboto Slab', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+}
+
+/* Código, hash e senha gerada: papel "dado" do tema, peso único 500. */
+code {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+}
+
+/* Foco visível é requisito de acessibilidade e some com o reset padrão. */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--atencao-texto);
+  outline-offset: 2px;
+}
+
+/* Alvo mínimo de 48px (USWDS/Material). O back-office também é usado em tablet. */
+button,
+input,
+select {
+  /* Controle de formulário não herda a fonte do body por padrão. */
+  font-family: inherit;
+  min-height: var(--toque);
+}
+
+.carregando {
+  padding: 40px;
+  color: var(--suave);
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--suave);
+}
+
+input {
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 15px;
+  background: var(--caixa);
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--floresta);
+  color: #fff;
+  padding: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Resumo de erro no topo, com o mesmo texto repetido junto do campo e foco
+   levado para cá: padrão do eMAG Recomendação 43 e do error summary do GOV.UK. */
+.resumo-erro {
+  border: 3px solid var(--vermelho);
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fbf3ef; /* erroContainerSuave */
+}
+
+.resumo-erro h2 {
+  font-size: 15px;
+  color: var(--vermelho);
+  margin-bottom: 4px;
+}
+
+.resumo-erro a {
+  color: var(--vermelho);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.erro {
+  color: var(--vermelho);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.campo-erro input {
+  border: 2px solid var(--vermelho);
+}
+
+/* aplicação: barra superior fixa + palco embaixo */
+.aplicacao {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Barra superior no padrão do protótipo (teste-ux/web/estilo.css): fundo verde,
+   marca e órgão à esquerda, menu central em pílulas, conta à direita. */
+.topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--fundo);
+  color: var(--tinta);
+  border-bottom: 1px solid var(--regua);
+}
+
+/* Pílulas do redesenho de 23/08: identidade, menu e conta são cápsulas
+   brancas sobre o papel osso, como no mockup da direção B. */
+.topo-identidade,
+.topo .conta {
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+
+.topo-marca {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topo-marca:hover .marca,
+.topo-marca:focus-visible .marca {
+  text-decoration: underline;
+}
+
+.topo-marca .marca {
+  display: inline;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.topo-marca .orgao {
+  display: inline;
+  margin-left: 10px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.topo-identidade {
+  display: flex;
+  align-items: center;
+}
+
+/* Seletor de município (0066), só para quem tem mais de um tenant: vive no
+   canto direito, junto da conta (pedido de 23/08). */
+.orgao-seletor {
+  font: inherit;
+  font-size: 13px;
+  color: var(--tinta);
+  background: var(--caixa);
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  padding: 4px 10px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+/* Ajustes virou engrenagem ao lado da conta. Alvo de 36px porque o cabeçalho
+   também é usado em tela sensível ao toque, e ícone sozinho precisa de área
+   maior que a do desenho. */
+.engrenagem {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--floresta-profunda);
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.engrenagem:hover {
+  color: var(--tinta);
+  border-color: var(--regua);
+}
+
+.engrenagem:focus-visible {
+  outline: 2px solid var(--atencao-texto);
+  outline-offset: 2px;
+}
+
+/* Estado ligado precisa de fundo, não só de cor: numa engrenagem sem rótulo,
+   mudar só o tom não diz que a tela de ajustes está aberta. */
+.engrenagem.ativo {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.topo .conta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.sair {
+  background: none;
+  color: var(--floresta-profunda);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  min-height: 32px;
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+}
+
+.sair:hover {
+  background: var(--fundo);
+}
+
+/* palco: o mapa ocupa a tela inteira e um ÚNICO painel flutua à esquerda,
+   mostrando a lista ou a ficha (nunca as duas). Direção B de 23/08, escolhida
+   sobre o painel duplo: dois painéis comiam 860px de mapa. */
+.palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.palco > main {
+  position: absolute;
+  inset: 0;
+}
+
+/* aside e .detalhe são o mesmo painel em dois conteúdos: mesma posição, mesma
+   largura, um por vez. `aside[hidden]` precisa ser explícito porque
+   `aside { display: flex }` ganha do `display: none` do atributo. */
+aside,
+.detalhe {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  /* 56px = 16 de folga + a tarja "Ambiente de teste" (~40px), que é a primeira
+     linha do main e não pode ficar coberta pelo painel: as palavras fortes
+     estão no começo dela. Quando a tarja sair, volta a 16px. */
+  top: 56px;
+  bottom: 16px;
+  width: 400px;
+  border-radius: 16px;
+  border: 1px solid var(--regua);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+aside[hidden] {
+  display: none;
+}
+
+/* O botão de recolher vive no cabeçalho da lista, junto dos filtros. O
+   seletor composto ganha do `.filtros button`, que pintaria caixa e borda
+   branca por cima. */
+.filtros .recolher {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--regua);
+  background: var(--papel);
+  color: var(--floresta-profunda);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.filtros .recolher:hover {
+  background: var(--fundo);
+}
+
+/* Recolhido: o painel some e sobra um chip que preserva o recorte declarado
+   (quantos alertas, que janela). Reabre no estado em que estava. */
+.chip-alertas {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  top: 56px; /* mesma conta do painel: não cobrir a tarja */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--regua);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: var(--texto-p);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.chip-alertas .chip-janela {
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.chip-alertas:hover {
+  background: var(--fundo);
+}
+
+/* Foto e áudio dentro da coluna: miniatura, não página inteira. A foto abre
+   no tamanho real ao clicar (o link já existia no arquivo assinado). */
+.evidencia img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+}
+
+.detalhe-saidas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.fechar-tudo {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--regua);
+  background: var(--papel);
+  color: var(--floresta-profunda);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fechar-tudo:hover {
+  background: var(--fundo);
+}
+
+.voltar-lista {
+  align-self: flex-start;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  background: none;
+  color: var(--suave);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.voltar-lista:hover {
+  background: var(--fundo);
+  color: var(--tinta);
+}
+
+/* O código do CAR tem 43 caracteres e quebra a coluna da ficha. Ficava num
+   bloco próprio "O imóvel", removido em 19/08 por repetir código e condição já
+   presentes aqui; o tratamento do código veio junto. */
+dd.codigo {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.nota-dossie {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--suave);
+}
+
+/* O display:grid acima venceria o [hidden] do navegador; sem esta regra a
+   troca para Ajustes deixaria o palco visível. */
+.palco[hidden] {
+  display: none;
+}
+
+.ajustes {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 26px;
+}
+
+.ajustes h2 {
+  font-size: 19px;
+  color: var(--floresta-profunda);
+  margin-bottom: 8px;
+}
+
+.ajustes {
+  max-width: 760px;
+}
+
+.ajustes h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--suave);
+  margin: 22px 0 8px;
+}
+
+.aviso-ajustes {
+  background: var(--caixa);
+  border-left: 3px solid var(--atencao);
+  padding: 10px 12px;
+  font-size: 13.5px;
+  margin: 10px 0;
+}
+
+.senha-gerada {
+  border: 3px solid var(--floresta);
+  border-radius: 12px;
+  background: #dce7de; /* primariaContainer */
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.senha-gerada code {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.senha-gerada p {
+  font-size: 12.5px;
+  color: var(--suave);
+  margin-top: 4px;
+}
+
+.tabela-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: var(--papel);
+}
+
+.tabela-usuarios th,
+.tabela-usuarios td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--regua);
+}
+
+.tabela-usuarios th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--suave);
+}
+
+.tabela-usuarios tr.inativo td {
+  color: var(--suave);
+}
+
+.tabela-usuarios .acoes {
+  display: flex;
+  gap: 6px;
+}
+
+.tabela-usuarios .acoes button {
+  background: var(--fundo);
+  color: var(--floresta-profunda);
+  border: 1px solid var(--floresta);
+  font-size: 12px;
+  padding: 5px 10px;
+  min-height: 34px;
+}
+
+.tabela-usuarios .acoes button:disabled {
+  color: var(--suave);
+  border-color: var(--regua);
+}
+
+.criar-usuario {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 10px;
+  align-items: end;
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.criar-usuario h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.criar-usuario select {
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 15px;
+  min-height: var(--toque);
+  background: var(--caixa);
+}
+
+.enviar-base {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--floresta-profunda);
+  font-weight: 600;
+}
+
+.enviar-base input {
+  display: block;
+  margin-top: 6px;
+  border: 0;
+  min-height: auto;
+}
+
+.lista-bases {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.lista-bases li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--regua);
+}
+
+aside {
+  background: var(--papel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.filtros {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--regua);
+  flex-wrap: wrap;
+}
+
+.filtros button {
+  background: var(--caixa);
+  color: var(--suave);
+  font-size: var(--texto-pp);
+  font-weight: 600;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--regua);
+}
+
+.filtros button.ativo {
+  background: var(--floresta);
+  color: #fff;
+}
+
+.filtros.classes {
+  padding-top: 0;
+}
+
+.acoes-lista {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--regua);
+}
+
+/* Dois botões lado a lado (17/09): planilha cheia, o gesto frequente;
+   polígonos em contorno, com os três formatos num menu. */
+.baixar-planilha,
+.baixar-poligonos {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--floresta);
+  border-radius: 6px;
+  font-size: 12.6px;
+  font-weight: 600;
+  padding: 8px 10px;
+  min-height: 40px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.baixar-planilha {
+  background: var(--floresta);
+  color: #fff;
+}
+
+.baixar-poligonos {
+  background: var(--fundo);
+  color: var(--floresta-profunda);
+}
+
+.baixar-planilha:disabled,
+.baixar-poligonos:disabled {
+  background: var(--fundo);
+  color: var(--suave);
+  border-color: var(--regua);
+  cursor: default;
+}
+
+.baixar-planilha:not(:disabled):hover {
+  background: var(--floresta-profunda);
+}
+
+.baixar-poligonos:not(:disabled):hover {
+  background: var(--caixa);
+}
+
+.icone-baixar {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.poligonos {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.menu-poligonos {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  z-index: 5;
+  width: 230px;
+  padding: 6px 0;
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.menu-poligonos .menu-cab {
+  display: block;
+  padding: 4px 14px 2px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.menu-poligonos button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.menu-poligonos button:hover {
+  background: var(--caixa);
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.item {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--regua);
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--fundo);
+}
+
+.item.ativo {
+  background: #dce7de; /* primariaContainer */
+  border-left: 3px solid var(--floresta);
+}
+
+.item-topo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.item-topo strong {
+  display: block;
+  font-size: 14px;
+}
+
+.razao {
+  font-size: 15px !important;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--suave);
+}
+
+.motivos {
+  list-style: none;
+  padding: 6px 0 0 0;
+  font-size: 12px;
+  color: var(--suave);
+}
+
+.motivos li::before {
+  content: '· ';
+}
+
+.motivos.grande {
+  padding-left: 0;
+  font-size: 13.5px;
+  color: var(--tinta);
+}
+
+.selos {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.selo {
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.selo.vermelho {
+  background: #f3ded8; /* erroContainer; o texto dá 7,5:1 */
+  color: var(--vermelho);
+}
+
+.selo.ambar {
+  background: #e3e9f2; /* secundariaContainer; o texto dá 7,8:1 */
+  color: var(--atencao-texto);
+}
+
+.selo.azul {
+  background: #e3ecf5;
+  color: var(--azul);
+}
+
+.selo.cinza {
+  background: var(--caixa);
+  color: var(--suave);
+}
+
+.rodape {
+  padding: 10px 16px;
+  border-top: 1px solid var(--regua);
+  font-size: 11px;
+  color: var(--suave);
+}
+
+.rodape .carimbo {
+  display: block;
+  font-weight: 700;
+  color: var(--tinta);
+  margin-bottom: 2px;
+}
+
+/* Grid em vez de mapa solto: a tarja de aviso ganha linha própria e o mapa
+   encolhe para caber. Sobreposto, o aviso brigaria com a ficha do alerta. */
+main {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.mapa-area {
+  position: relative;
+  min-height: 0;
+}
+
+.mapa {
+  position: absolute;
+  inset: 0;
+}
+
+/* Vermelho sólido e sempre na tela: o risco aqui é a secretaria levar dado não
+   validado para dentro de um processo. Aviso discreto não segura isso. */
+.aviso-dados {
+  background: #a03b28; /* tijolo (erro) como preenchimento; branco sobre ele dá 6,7:1 */
+  color: #fff;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  border-bottom: 3px solid #7a2a1c;
+}
+
+.aviso-dados strong {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Canto inferior esquerdo do mapa, acima da escala do MapLibre. */
+.legenda {
+  position: absolute;
+  left: 12px;
+  bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--tinta);
+  pointer-events: none;
+}
+
+.legenda span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legenda .chip {
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Mesmas cores que Mapa.tsx pinta quando um alerta está aberto. */
+.legenda .chip.aberto {
+  background: rgba(242, 199, 68, 0.35);
+  border: 2px solid #f2c744;
+}
+
+.legenda .chip.outros {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.legenda .chip.imovel {
+  background: transparent;
+  border: 2px dashed #f2c744;
+}
+
+.legenda .chip.embargo {
+  background: rgba(192, 38, 211, 0.55);
+}
+
+.legenda .chip.desembargo {
+  background: rgba(43, 127, 184, 0.55);
+}
+
+.legenda .chip.evidencia {
+  border-radius: 50%;
+  background: #2e5446;
+  border: 2px solid #ffffff;
+}
+
+/* O mesmo painel flutuante da lista, agora com a ficha dentro. */
+.detalhe {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--papel);
+  padding: 16px 18px;
+}
+
+.detalhe-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detalhe-topo .fechar {
+  background: none;
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  color: var(--suave);
+  font-size: 12px;
+  padding: 6px 12px;
+  min-height: 32px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.detalhe-topo .fechar:hover {
+  color: var(--tinta);
+  border-color: var(--suave);
+}
+
+.detalhe h2 {
+  font-size: 17px;
+  color: var(--floresta-profunda);
+}
+
+.detalhe h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--suave);
+  margin: 16px 0 6px;
+}
+
+/* Topo da ficha (21/08): achados em destaque, depois os fatos em duas colunas,
+   depois o imóvel na própria caixa. Antes era uma lista de 9 pares e uma
+   seção "O que a checagem encontrou" que repetia dois deles. */
+.achados {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.achados li {
+  /* sem tarja lateral (B3, 03/12) */
+  background: var(--caixa);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.achados a.aponta {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--suave);
+  cursor: pointer;
+}
+
+.achados a.aponta:hover {
+  color: var(--azul);
+  border-bottom-color: var(--azul);
+}
+
+.achados a.aponta:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+  border-bottom-color: transparent;
+}
+
+.detalhe dl.fatos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+
+.detalhe dl.fatos > .largo {
+  grid-column: 1 / -1;
+}
+
+.detalhe dl.fatos.imovel {
+  background: var(--fundo);
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.detalhe dt {
+  color: var(--suave);
+  font-size: var(--texto-pp);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detalhe dd {
+  margin: 2px 0 0;
+  word-break: break-word;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.detalhe dd .nota {
+  margin-left: 6px;
+  font-size: var(--texto-pp);
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.detalhe dd.nota {
+  font-size: var(--texto-pp);
+  font-weight: 400;
+  color: var(--suave);
+}
+
+.resumo {
+  max-width: 66ch;
+  font-size: var(--texto-p);
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--caixa);
+  border-left: 3px solid var(--floresta);
+  padding: 10px 12px;
+  border-radius: 0 8px 8px 0;
+}
+
+.vazio {
+  color: var(--suave);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+/* O recorte que a lista mostra. Fica logo abaixo das ordenações porque é
+   qualificador do que vem em seguida, não rodapé. */
+.recorte {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--suave);
+}
+
+/* Lista vazia. Tarja de aviso, não texto apagado: a leitura errada dela
+   ("não há desmatamento no meu município") é o pior engano possível aqui. */
+.vazio-lista {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--vermelho);
+  background: #fbf3ef; /* erroContainerSuave */
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vazio-lista p {
+  margin: 6px 0 0;
+}
+
+/* conferência nas fontes oficiais (grounding) */
+.conferencia {
+  margin-top: 6px;
+}
+
+.nota-conferencia {
+  font-size: 12px;
+  color: var(--suave);
+  margin-bottom: 8px;
+}
+
+/* O teto da consulta guarda linha, cor e peso próprios: é a única frase da
+   ficha que declara recorte, e índice cortado em silêncio é afirmação falsa de
+   completude. Vive ao lado do índice desde 20/08, quando o bloco "Conferido
+   contra" saiu da tela. */
+.nota-conferencia .teto {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--atencao-texto);
+  font-weight: 600;
+}
+
+/* O índice inteiro atrás de um clique, com a contagem visível fechada. */
+.registros {
+  margin: 4px 0 8px;
+}
+
+.registros > summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+/* Índice numerado da conferência: uma linha por registro, o número ligando a
+   frase da checagem à prova. */
+.indice {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.2px;
+}
+
+.indice > li {
+  border-bottom: 1px solid var(--regua);
+}
+
+.indice > li:last-child {
+  border-bottom: 0;
+}
+
+.indice summary {
+  cursor: pointer;
+  padding: 7px 0;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.indice .n {
+  color: var(--suave);
+  font-weight: 400;
+  font-size: 11px;
+  flex: 0 0 auto;
+  min-width: 26px;
+}
+
+.indice .corpo {
+  flex: 1;
+}
+
+.indice .titulo {
+  font-weight: 600;
+  color: var(--floresta-profunda);
+}
+
+.indice .sub {
+  display: block;
+  color: var(--suave);
+  font-size: 12.2px;
+}
+
+.indice .bruto {
+  padding: 2px 0 10px 34px;
+}
+
+.contagem {
+  float: right;
+  font-weight: 400;
+  color: var(--suave);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.indice dl {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+  font-size: 12.5px;
+}
+
+.indice dl div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px;
+}
+
+/* Valor longo (des_infracao chega a 439 caracteres) ocupa a largura inteira
+   abaixo do rótulo: na coluna de 380px sobram uns 16 caracteres por linha, e
+   um campo só virava 27 linhas empilhadas num filete. */
+.indice dl div.longo {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.indice dt {
+  color: var(--suave);
+  font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.indice dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.indice .fonte-oficial {
+  display: block;
+  padding: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--azul);
+}
+
+.ocorrencia {
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.ocorrencia header {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.relatorio {
+  width: 100%;
+  background: var(--fundo);
+  color: var(--floresta-profunda);
+  border: 1.5px solid var(--floresta);
+  font-size: 13px;
+  padding: 9px;
+  margin: 8px 0 10px;
+}
+
+.relatorio:hover {
+  background: var(--floresta);
+  color: #fff;
+}
+
+.evidencias {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.evidencia {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.evidencia .tipo {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--floresta-profunda);
+}
+
+.evidencia code {
+  font-size: 10.5px;
+  color: var(--suave);
+}
+
+@media (max-width: 860px) {
+  /* Em tela estreita o painel flutuante ocupa a tela; o mapa fica atrás e o
+     chip recolhido é o caminho para vê-lo. Esc ou "alertas" devolvem. */
+  aside,
+  .detalhe {
+    left: 8px;
+    right: 8px;
+    top: 64px; /* a tarja quebra em 2 linhas na tela estreita */
+    bottom: 8px;
+    width: auto;
+  }
+
+  .topo .conta .quem {
+    display: none;
+  }
+}
+
+.balao {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+
+/* vários registros no mesmo ponto (foto + áudio do mesmo instante) */
+.balao-registro {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  padding-top: 4px;
+  margin-top: 4px;
+}
+
+
+.balao strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--floresta-profunda);
+  font-size: 13px;
+}
+
+.balao-rotulo {
+  color: var(--suave);
+}
+
+.balao-nota {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--regua);
+  color: var(--suave);
+  font-size: 11.5px;
+}
+
+.evidencia .audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+
+.evidencia .audio audio {
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 100%;
+  height: 34px;
+}
+
+.evidencia .baixar {
+  font-size: 11.5px;
+  color: var(--floresta-profunda);
+  text-decoration: underline;
+  flex-shrink: 0;
+}
+
+/* Menu da barra superior. Fica entre a marca e a conta, que é o lugar neutro
+   que o planning de 13/08 pediu. */
+.menu-topo {
+  display: flex;
+  gap: 2px;
+  margin-left: 18px;
+}
+
+.menu-topo {
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.menu-topo button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 14.2px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-topo button:hover {
+  background: var(--fundo);
+}
+
+.menu-topo button.ativo {
+  background: var(--tinta);
+  color: #fff;
+}
+
+/* Telas de conteúdo que não são o mapa. */
+.tela {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 40px;
+  background: var(--fundo);
+}
+
+.tela h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: var(--floresta-profunda);
+}
+
+.tela .busca {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  background: var(--caixa);
+  font: inherit;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  font-size: var(--texto-p);
+}
+
+.tabela th,
+.tabela td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--regua);
+}
+
+.tabela th {
+  position: sticky;
+  top: 0;
+  background: var(--fundo);
+  font-size: var(--texto-pp);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--suave);
+}
+
+.tabela .n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela td.codigo {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.tabela tr:hover td {
+  background: var(--fundo);
+}
+
+.pendencias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+}
+
+.pendencias li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+}
+
+.pendencias .meta {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--texto-pp);
+  color: var(--suave);
+}
+
+/* Cabeçalho de bloco do índice. Dá hierarquia sem tocar na numeração: o número
+   continua sendo a posição da linha na lista inteira. */
+.indice > li.grupo {
+  border-bottom: 0;
+  padding: 12px 0 2px;
+  font-size: var(--texto-pp);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--suave);
+}
+
+.indice > li.grupo:first-child {
+  padding-top: 2px;
+}
+
+/* A frase inteira é o link para os registros que a sustentam. O sublinhado
+   pontilhado é toda a afordância: sem ele o clique fica invisível, e como só a
+   frase com registro atrás dela recebe a classe, o sublinhado também é o que
+   separa na tela a frase que tem prova da que não tem. */
+.motivos.grande a.aponta {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--suave);
+  cursor: pointer;
+}
+
+.motivos.grande a.aponta:hover {
+  color: var(--azul);
+  border-bottom-color: var(--azul);
+}
+
+.motivos.grande a.aponta:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+  border-bottom-color: transparent;
+}
+
+/* Destaque de quem foi apontado. Persistente, e não o piscar de 1,6s de antes:
+   uma frase aponta para várias linhas de uma vez, todas marcadas juntas, e o
+   leitor precisa de tempo para rolar o índice e achar todas. Sai no clique
+   seguinte. */
+.indice li.apontado > details > summary {
+  background: #fdf3c4;
+  box-shadow: inset 3px 0 0 var(--azul);
+}
+
+.pacote {
+  margin: 10px 0 4px;
+}
+
+.pacote .vazio {
+  margin-top: 6px;
+}
+
+/* Feedback do fiscal sobre o alerta: rota de exceção, não ação da ficha. O
+   botão tem o mesmo peso visual do "voltar": contorno de régua, texto suave,
+   sem preenchimento, para não competir com relatório e pacote. */
+.feedback-alerta {
+  margin: 14px 0 6px;
+}
+
+.feedback-alerta.abrir {
+  background: none;
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  color: var(--suave);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  min-height: 44px;
+}
+
+.feedback-alerta.abrir:hover {
+  background: var(--fundo);
+  color: var(--tinta);
+}
+
+.feedback-alerta.formulario {
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  background: var(--papel);
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.feedback-alerta.formulario fieldset {
+  border: 0;
+  padding: 0;
+  display: grid;
+}
+
+.feedback-alerta.formulario legend {
+  font-size: 12px;
+  color: var(--suave);
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+/* Cada opção é uma linha inteira de 44px: o alvo é o rótulo, não só o rádio. */
+.feedback-alerta .opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--tinta);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.feedback-alerta .opcao input {
+  min-height: auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--floresta);
+  cursor: pointer;
+}
+
+.feedback-alerta textarea {
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid var(--regua);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--caixa);
+  resize: vertical;
+}
+
+.feedback-alerta .acoes {
+  display: flex;
+  gap: 10px;
+}
+
+.feedback-alerta .acoes button {
+  font-size: 13px;
+  padding: 9px 18px;
+  min-height: 44px;
+}
+
+.feedback-alerta .acoes button[type='submit']:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.feedback-alerta .acoes .cancelar {
+  background: none;
+  border: 1px solid var(--regua);
+  color: var(--suave);
+  font-weight: 600;
+}
+
+/* A confirmação toma o lugar do controle inteiro, em tom apagado: registrou,
+   agradeceu, saiu do caminho. Sem botão de novo envio nesta sessão. */
+.feedback-alerta.confirmado {
+  color: var(--suave);
+  font-size: 13px;
+}
+
+.filtros-ocorrencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filtros-ocorrencia label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--texto-pp);
+  color: var(--suave);
+}
+
+.filtros-ocorrencia label.caixa {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 7px;
+}
+
+.filtros-ocorrencia input[type='date'],
+.filtros-ocorrencia select {
+  padding: 6px 8px;
+  border: 1px solid var(--regua);
+  border-radius: 6px;
+  background: var(--caixa);
+  font: inherit;
+  font-size: var(--texto-p);
+}
+
+.filtros-ocorrencia .atalho {
+  padding: 7px 12px;
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  background: var(--papel);
+  /* O button global é verde com letra branca; aqui o fundo vira papel e a
+     letra tem que voltar a escura, senão é branco no branco. */
+  color: var(--floresta-profunda);
+  font: inherit;
+  font-size: var(--texto-p);
+  cursor: pointer;
+}
+
+.filtros-ocorrencia .atalho:hover {
+  background: var(--fundo);
+}
+
+/* A linha inteira é o alvo do clique, não um link escondido no canto. */
+.pendencias li .linha {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pendencias li .linha:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.pendencias li .titulo-linha {
+  font-weight: 700;
+}
+
+.pendencias li.abrivel:hover {
+  border-color: var(--floresta);
+  background: var(--fundo);
+}
+
+.pendencias li .linha:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Um botão-seletor de janela na linha dos filtros, como a pílula
+   "janela: 2m" do mockup da direção B (23/08). */
+.janela-seletor {
+  margin-left: auto;
+  font: inherit;
+  font-size: var(--texto-pp);
+  font-weight: 600;
+  color: var(--suave);
+  background: var(--caixa);
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+/* Ocorrências como tabela de mesa (23/08): a lista de cartões parecia
+   celular esticado. A tabela reaproveita .tabela; aqui só o que é próprio. */
+.acoes-ocorrencias {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.acoes-ocorrencias .recorte {
+  margin: 0;
+}
+
+.tabela-ocorrencias {
+  max-width: 1100px;
+}
+
+.tabela-ocorrencias .marca {
+  width: 34px;
+  text-align: center;
+}
+
+.tabela-ocorrencias .titulo-celula {
+  font-weight: 600;
+  max-width: 320px;
+}
+
+.tabela-ocorrencias .abrir-caso {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--floresta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tabela-ocorrencias .abrir-caso:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* O recorte declarado no painel do mapa alinha com os filtros e o botão da
+   planilha (14px); sem isto o texto colava na borda esquerda da coluna. */
+aside > .recorte {
+  padding: 0 14px;
+}
+
+/* Ocorrência que o fiscal tirou da frente. Some da lista por padrão (a RPC
+   filtra); quando a coordenadora pede para ver, precisa ficar claro qual é. */
+.selo-arquivada {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--contorno, #d3d7d2);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tinta-suave, #5c6b62);
+  vertical-align: middle;
+}
+
+/* ---- Telemetria ------------------------------------------------------------
+   Página interna de leitura: painéis em grade, cada um com pergunta e fonte.
+   Só tokens existentes; o tijolo #a03b28 segue a prática do arquivo (preenchimento
+   literal, comentado onde é usado). */
+.tele-sub {
+  margin: -8px 0 16px;
+  font-size: 13.5px;
+  color: var(--suave);
+  max-width: 760px;
+}
+
+.tele-grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 1120px;
+}
+
+@media (max-width: 900px) {
+  .tele-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tele-painel {
+  background: var(--papel);
+  border: 1px solid var(--regua);
+  border-radius: 14px;
+  padding: 16px 18px;
+  min-width: 0; /* sem isto o heatmap largo estica a célula da grade */
+}
+
+.tele-painel.largo {
+  grid-column: 1 / -1;
+}
+
+.tele-painel h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  color: var(--floresta-profunda);
+}
+
+.tele-pergunta {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--suave);
+}
+
+.tele-fonte {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--suave);
+}
+
+.tele-kpis {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tele-kpi {
+  background: var(--caixa);
+  border-radius: 10px;
+  padding: 8px 14px;
+  max-width: 220px;
+}
+
+.tele-kpi b {
+  display: block;
+  font-size: 20px;
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tele-kpi span {
+  font-size: 11.5px;
+  color: var(--suave);
+}
+
+.tele-grafico {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Conteúdo mais largo que o painel (heatmap) rola no próprio contêiner. */
+.tele-rolagem {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tele-legenda {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  color: var(--suave);
+}
+
+.tele-vazio {
+  margin: 4px 0;
+  padding: 14px;
+  background: var(--caixa);
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--suave);
+}
+
+.tele-erro {
+  margin: 4px 0;
+  font-size: 12.5px;
+  color: var(--vermelho);
+}
+
+.tele-nota {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--suave);
+  font-style: italic;
+}
+
+.tele-tabela {
+  max-width: 420px;
+}
+
+.tele-mono {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Brasão do município no topo, ao lado da marca. */
+.topo-identidade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topo-identidade .brasao {
+  height: 48px;
+  width: 48px;
+  /* 48px cabe sem esticar o topo: o padding de 12px encolhe visualmente
+     junto do brasão, e a altura da barra continua a mesma dos botões. */
+  margin: -4px 0;
+  object-fit: contain;
+  flex: none;
+}
+
+/* Interruptor da malha completa do CAR, canto superior esquerdo do mapa. */
+.alternar-car {
+  /* À direita, abaixo do zoom: à esquerda colidia com a pílula da coluna
+     recolhida ("N alertas · janela"), 17/09. */
+  position: absolute;
+  right: 12px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Situação do CAR, debaixo do interruptor da malha. */
+.legenda.legenda-car {
+  left: auto;
+  right: 12px;
+  bottom: 78px;
+}
+
+/* As duas legendas de baixo podem estar na tela ao mesmo tempo (alerta aberto
+   com registros de campo em volta). A de registros fica no canto de baixo e a
+   do alerta sobe, por classe explícita: seletor de irmão adjacente erraria,
+   porque a legenda do CAR também é irmã e nem sempre está lá. */
+.legenda.legenda-registros {
+  bottom: 34px;
+}
+
+/* A procedência da imagem fica no pé, esmaecida: importa quando alguém
+   pergunta "isso está atualizado?", não o tempo todo. Mesma decisão do carimbo
+   do aplicativo. Fundo escuro embaixo (satélite), então a legibilidade vem de
+   sombra e não de caixa branca, que taparia o mapa. */
+.procedencia-imagem {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+.legenda.acima-dos-registros {
+  bottom: 168px;
+}
+
+/* Linha de links dos polígonos para SIG: gesto ocasional, peso de rodapé. */
+
+/* ---------------------------------------------------------------------------
+   Aba Relatórios (20/09/2026)
+
+   O trabalho aqui é de mesa, na sede, e não de campo: densidade alta, tudo à
+   vista, sem acordeão escondendo o que falta. A única coisa que abre e fecha é
+   o prompt, porque ele é longo e nem sempre é o que se está conferindo.
+
+   ⚠ TODO BOTÃO DECLARA A COR DO TEXTO. A regra global é
+   `button { background: var(--floresta); color: #fff }`, e trocar só o fundo
+   deixa branco sobre creme, que foi exatamente o que aconteceu na primeira
+   versão desta folha. Fundo e cor de texto são um par: mexeu num, mexe no
+   outro.
+
+   ⚠ E usa os tokens do Orvalho da Mata, não hexadecimal solto: o contraste
+   deles foi medido contra o fundo em que aparecem.
+--------------------------------------------------------------------------- */
+.rel { padding: 24px 28px 80px; max-width: 1100px; margin: 0 auto; }
+.rel h1 { margin: 0 0 4px; }
+.rel-sub { color: var(--suave); margin: 0 0 22px; font-size: var(--texto-pp); }
+.rel section { margin-bottom: 30px; }
+.rel h2 {
+  font-size: var(--texto-p);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--regua);
+}
+.rel h3 { font-size: var(--texto-p); margin: 0 0 4px; }
+
+/* Etiqueta de ocorrência já escolhida. Fundo e cor de texto andam em par: a
+   etiqueta usa --caixa com --tinta, que é o par definido nos dois modos. */
+.rel-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.rel-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--caixa);
+  color: var(--tinta);
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  padding: 4px 6px 4px 12px;
+  font-size: var(--texto-pp);
+}
+.rel-etiqueta small { color: var(--suave); margin-left: 6px; }
+.rel-etiqueta button {
+  min-height: 0;
+  border: none;
+  background: none;
+  color: var(--suave);
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.rel-etiqueta button:hover { color: var(--tinta); }
+
+.rel-busca { position: relative; max-width: 460px; }
+.rel-busca input { width: 100%; }
+
+.rel-achadas {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px;
+  border: 1px solid var(--regua);
+  border-radius: 8px;
+  background: var(--papel);
+  color: var(--tinta);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.rel-achadas button {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  text-align: left;
+  border: none;
+  background: none;
+  color: var(--tinta);
+  font-size: var(--texto-pp);
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rel-achadas button:hover { background: var(--caixa); }
+.rel-achadas small { display: block; color: var(--suave); }
+.rel-nada { color: var(--suave); font-size: var(--texto-pp); padding: 6px 8px; }
+
+.rel-transcrever {
+  min-height: 0;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: var(--texto-pp);
+  border: 1px solid var(--regua);
+  border-radius: 6px;
+  background: var(--caixa);
+  color: var(--tinta);
+  cursor: pointer;
+}
+.rel-transcrever:disabled { opacity: .5; cursor: default; }
+
+.rel-carregando, .rel-vazio { color: var(--suave); font-size: var(--texto-pp); }
+.rel-nota { color: var(--suave); font-size: var(--texto-pp); margin: 6px 0; }
+.rel-ok { color: var(--floresta-profunda); font-size: var(--texto-pp); }
+
+.rel-itens, .rel-fora { width: 100%; border-collapse: collapse; font-size: var(--texto-pp); }
+.rel-itens td, .rel-fora td {
+  border-bottom: 1px solid var(--regua);
+  padding: 6px 8px;
+  vertical-align: top;
+  color: var(--tinta);
+}
+.rel-itens td:first-child, .rel-fora td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  width: 1%;
+}
+.rel-conteudo { color: var(--suave); }
+.rel-de-qual { color: var(--suave); white-space: nowrap; }
+
+/* O estado da proposta: a cor diz se é fato, se está esperando gente, ou se
+   nem rodou. Bloqueada por LGPD tem cor própria de propósito: não é falha, é
+   uma autorização que não existe. */
+.rel-aceita { color: var(--floresta-profunda); font-weight: 600; white-space: nowrap; }
+.rel-pendente { color: var(--atencao-texto); white-space: nowrap; }
+.rel-rejeitada { color: var(--suave); text-decoration: line-through; white-space: nowrap; }
+.rel-bloqueada { color: var(--vermelho); white-space: nowrap; }
+
+/* Achados da checagem de consistência: a cor acompanha a gravidade e o texto
+   diz a mesma coisa, para quem não distingue cor. */
+.rel-achados td:first-child { text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+.rel-grav-erro td:first-child { color: var(--vermelho); }
+.rel-grav-aviso td:first-child { color: var(--atencao-texto); }
+.rel-grav-info td:first-child { color: var(--suave); }
+
+.rel-lacunas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.rel-lacuna { display: flex; flex-direction: column; gap: 4px; font-size: var(--texto-pp); color: var(--tinta); }
+.rel-lacuna input, .rel-lacuna textarea {
+  font-family: inherit;
+  font-size: var(--texto-pp);
+  padding: 8px 9px;
+  border: 1px solid var(--regua);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--tinta);
+  min-height: 0;
+}
+.rel-lacuna input.mono, .rel-lacuna textarea.mono { font-family: 'Geist Mono', ui-monospace, Menlo, monospace; }
+.rel-lacuna small { color: var(--suave); }
+.rel-obrigatorio { color: var(--vermelho); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+
+.rel-narrativo {
+  border: 1px solid var(--regua);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--papel);
+}
+/* Botão secundário: fundo do papel, TEXTO ESCURO declarado. */
+.rel-ver-prompt {
+  font-family: inherit;
+  font-size: var(--texto-pp);
+  font-weight: 600;
+  background: var(--caixa);
+  color: var(--floresta-profunda);
+  border: 1px solid var(--regua);
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-height: 0;
+  cursor: pointer;
+}
+.rel-ver-prompt:hover { background: var(--regua); }
+.rel-prompt {
+  white-space: pre-wrap;
+  font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--caixa);
+  border: 1px solid var(--regua);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  max-height: 340px;
+  overflow: auto;
+}
+.rel-redacao {
+  width: 100%;
+  font-family: inherit;
+  font-size: var(--texto-pp);
+  padding: 9px 10px;
+  border: 1px solid var(--regua);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--tinta);
+  margin-top: 8px;
+  min-height: 0;
+}
+.rel-reprovado { margin: 8px 0 0; padding-left: 18px; color: var(--vermelho); font-size: var(--texto-pp); }
+
+.rel-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Pedir ao modelo é ação secundária: quem decide é quem assina, e o botão que
+   pesa mais na tela é o de gerar. Fundo e cor declarados no mesmo par do
+   `rel-ver-prompt`, para não herdar o botão global. */
+.rel-propor {
+  font-family: inherit;
+  font-size: var(--texto-pp);
+  font-weight: 600;
+  background: var(--caixa);
+  color: var(--floresta-profunda);
+  border: 1px solid var(--floresta-profunda);
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-height: 0;
+  cursor: pointer;
+}
+.rel-propor:hover:not(:disabled) { background: var(--regua); }
+.rel-propor:disabled { opacity: 0.55; cursor: default; }
+.rel-revisao {
+  padding: 10px 12px;
+  border-left: 3px solid var(--floresta-profunda);
+  background: var(--caixa);
+  color: var(--tinta);
+}
+/* A saída crua da máquina. Recuada e em serifa para não se confundir com o
+   texto editável logo abaixo: uma coisa é o que foi ouvido, outra é o que a
+   pessoa decidiu que fica. */
+.rel-cru {
+  margin: 4px 0 8px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--regua);
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: var(--texto-pp);
+  white-space: pre-wrap;
+}
+.rel-correcoes {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: var(--texto-pp);
+  color: var(--tinta);
+}
+.rel-correcoes em { color: var(--vermelho); font-style: italic; }
+.rel-feedback { margin-top: 8px; }
+.rel-motivos { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.rel-motivo {
+  font-family: inherit;
+  font-size: var(--texto-pp);
+  background: var(--papel);
+  color: var(--tinta);
+  border: 1px solid var(--regua);
+  border-radius: 999px;
+  padding: 5px 11px;
+  min-height: 0;
+  cursor: pointer;
+}
+.rel-motivo-escolhido {
+  background: var(--floresta-profunda);
+  color: var(--papel);
+  border-color: var(--floresta-profunda);
+}
+.rel-proposta {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--regua);
+  border-radius: 8px;
+  background: var(--caixa);
+  color: var(--tinta);
+}
+
+/* Botão principal: a regra global já dá floresta com branco, e branco sobre
+   floresta dá 6,5:1. Aqui só o tamanho muda. */
+.rel-gerar { padding: 12px 22px; font-size: var(--texto-p); }
+.rel-recusa {
+  background: var(--caixa);
+  border: 1px solid var(--vermelho);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: var(--texto-pp);
+  color: var(--vermelho);
+  max-width: 680px;
+}
+
+/* Aviso do PrevisIA: previsão, não achado do cruzamento. Cor do PrevisIA no mapa. */
+.achados.previsia li {
+  border-left-color: #f84b4b;
+}
+.achados.previsia .nota {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: #77847c;
+}

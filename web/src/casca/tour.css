@@ -1,0 +1,265 @@
+/* Tour guiado do site novo (Tour.tsx), desenho da ideia 2 do
+ * simulador-aviso-site-novo.html: convite pequeno, recorte escuro sobre o
+ * alvo e balão ao lado.
+ *
+ * ⚠ O estilos.css pinta todo `button` de verde sólido com 48px de altura
+ * mínima. Cada botão daqui desfaz isso sob .tg-raiz, senão "pular" vira um
+ * botão verde e "Voltar" fica do tamanho de "Próximo".
+ *
+ * O z-index fica acima de tudo que o site empilha: barra lateral (6 e 7),
+ * controles do mapa (até 10), modais dos Relatórios (100) e o recado da
+ * bancada (120). O tour precisa ficar por cima de todos eles.
+ */
+
+.tg-raiz {
+  --tg-verde: #2e5446;
+  --tg-verde2: #335549;
+  --tg-tinta: #1f3d33;
+  --tg-papel: #fbfcfa;
+  --tg-linha: #e2e5e1;
+  --tg-terra: #3b5b8c;
+  --tg-suave: #425048;
+  --tg-ambar: #c6de3a; /* verde-limão do colete (B3) */
+  font-family: 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--tg-tinta);
+  line-height: 1.5;
+}
+
+.tg-raiz button {
+  font: inherit;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------- botões */
+
+.tg-raiz .tg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #cfd8d2;
+  background: #fff;
+  color: var(--tg-verde);
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.tg-raiz .tg-btn:hover {
+  border-color: var(--tg-verde);
+}
+
+.tg-raiz .tg-btn.tg-pri {
+  background: var(--tg-verde);
+  border-color: var(--tg-verde);
+  color: #fff;
+}
+
+.tg-raiz .tg-btn.tg-pri:hover {
+  background: var(--tg-verde2);
+}
+
+.tg-raiz .tg-btn.tg-peq {
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+
+.tg-raiz .tg-pular {
+  color: var(--tg-suave);
+  text-decoration: underline;
+  font-size: 12.5px;
+  margin-right: auto;
+}
+
+.tg-raiz .tg-mola {
+  margin-right: auto;
+}
+
+.tg-bts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------- convite */
+
+.tg-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(30, 43, 37, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+  animation: tg-surge 0.2s ease;
+}
+
+.tg-convite {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(20, 35, 28, 0.35);
+  width: min(400px, 100%);
+  padding: 22px 24px 18px;
+}
+
+.tg-convite h3 {
+  font: 600 21px/1.25 'Roboto Slab', Georgia, serif;
+  color: var(--tg-tinta);
+  margin: 0 0 6px;
+}
+
+.tg-convite p {
+  margin: 0 0 16px;
+  color: var(--tg-suave);
+  font-size: 13.5px;
+}
+
+.tg-convite .tg-bts {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------- tour com destaque */
+
+/* A camada inteira segura os cliques: durante o tour nada atrás responde,
+   e o buraco é só desenho (sombra gigante em volta de uma caixa vazia). */
+.tg-spot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+.tg-buraco {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(30, 43, 37, 0.55);
+  outline: 2px solid var(--tg-ambar);
+  outline-offset: 2px;
+  transition: left 0.28s ease, top 0.28s ease, width 0.28s ease, height 0.28s ease;
+  pointer-events: none;
+}
+
+/* Alvo que sumiu no meio do tour: só o escuro, sem moldura apontando o nada. */
+.tg-buraco[data-vazio='1'] {
+  outline-color: transparent;
+}
+
+.tg-pop {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  width: min(310px, calc(100vw - 24px));
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(20, 35, 28, 0.35);
+  padding: 16px 18px 14px;
+  transition: left 0.28s ease, top 0.28s ease;
+}
+
+.tg-pop .tg-passo {
+  font: 500 11px 'Geist Mono', ui-monospace, Menlo, monospace;
+  color: var(--tg-suave);
+}
+
+.tg-pop h4 {
+  font: 600 18px/1.25 'Roboto Slab', Georgia, serif;
+  color: var(--tg-tinta);
+  margin: 3px 0 5px;
+}
+
+.tg-pop p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--tg-suave);
+}
+
+.tg-bolinhas {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+
+.tg-bolinhas i {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: #dbdddb;
+}
+
+.tg-bolinhas i.on {
+  background: var(--tg-terra);
+}
+
+/* ---------------------------------------------------------- anel "Para rever" */
+
+/* Não segura clique: a pessoa pode clicar no item apontado enquanto ele pisca. */
+.tg-anel {
+  position: fixed;
+  z-index: 200;
+  border-radius: 12px;
+  outline: 2.5px solid var(--tg-ambar);
+  outline-offset: 3px;
+  pointer-events: none;
+  animation: tg-anel 1.2s ease-in-out infinite;
+}
+
+.tg-anel-txt {
+  position: fixed;
+  z-index: 200;
+  background: var(--tg-ambar);
+  color: #3b2a06;
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.tg-anel-txt::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  margin-top: -6px;
+  border: 6px solid transparent;
+  border-left: 0;
+  border-right-color: var(--tg-ambar);
+}
+
+@keyframes tg-anel {
+  50% {
+    outline-color: rgba(198, 222, 58, 0.25);
+  }
+}
+
+@keyframes tg-surge {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-buraco,
+  .tg-pop {
+    transition: none;
+  }
+
+  .tg-fundo,
+  .tg-anel {
+    animation: none;
+  }
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow" />
+<title>Termos de Uso da Iara</title>
+<style>
+  :root {
+    /* Paleta "Orvalho da Mata" (app/src/tema.ts); razões anotadas em
+       web/src/estilos.css, mesmos tokens. */
+    --tinta: #233c31;
+    --suave: #425048;
+    --fundo: #f0ede4;
+    --papel: #ffffff;
+    --regua: #d9d2c0;
+    --floresta: #3e6659;
+    --floresta-profunda: #274a3f;
+    --claro: #dce7de;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--floresta);
+    color: #fff;
+    padding: 28px 20px;
+  }
+  .faixa {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  header p {
+    margin: 6px 0 0;
+    color: var(--claro);
+    font-size: 0.95rem;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+    background: var(--papel);
+    border-left: 1px solid var(--regua);
+    border-right: 1px solid var(--regua);
+    min-height: 60vh;
+  }
+  .atualizacao {
+    color: var(--suave);
+    font-size: 0.9rem;
+    margin: 0 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--regua);
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 34px 0 10px;
+    color: var(--floresta-profunda);
+  }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  a { color: var(--floresta-profunda); }
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px;
+    color: var(--suave);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 640px) {
+    main { border-left: none; border-right: none; }
+  }
+  .modelo { background: #fff4d6; border: 1px solid #e0c46c; padding: 12px 16px; margin: 0 0 24px; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="faixa">
+    <h1>Termos de Uso da Iara</h1>
+    <p>Aplicativo e site de apoio à fiscalização ambiental</p>
+    <p><a href="/" style="color: inherit;">Voltar à Iara</a></p>
+  </div>
+</header>
+
+<main>
+  <div class="modelo"><strong>Modelo.</strong> Troque todo texto entre colchetes pelos dados de quem opera esta instalação e apague este aviso antes de publicar.</div>
+  <p class="atualizacao">Última atualização: [DATA]</p>
+
+  <h2>1. Sobre a Iara</h2>
+  <p>A Iara é formada por um aplicativo para celular e por um site ([ENDEREÇO DO SITE]), operados por [NOME DO ÓRGÃO] (CNPJ [CNPJ DO ÓRGÃO]) como ferramenta de apoio à fiscalização ambiental. Ao entrar no sistema, o usuário concorda com estes termos e com a <a href="/privacidade.html">Política de privacidade</a>.</p>
+
+  <h2>2. Quem pode usar</h2>
+  <p>O uso é restrito a agentes públicos e a pessoas autorizadas por [NOME DO ÓRGÃO]. A coordenação do órgão é quem cria a criação e a desativação das contas da sua equipe e define o papel de cada pessoa.</p>
+  <p>A credencial de acesso é pessoal e intransferível. O usuário deve manter a senha em sigilo e avisar [NOME DO ÓRGÃO] se suspeitar de uso indevido da sua conta. Ações realizadas com a credencial são atribuídas ao seu titular.</p>
+
+  <h2>3. Uso permitido</h2>
+  <p>O sistema deve ser usado somente nas atividades de fiscalização ambiental do órgão. Não é permitido:</p>
+  <ul>
+    <li>usar o sistema ou os dados nele registrados para finalidade alheia à fiscalização ambiental;</li>
+    <li>tentar acessar dados de outro órgão ou funções além das permitidas ao seu papel;</li>
+    <li>registrar informação que se sabe falsa, ou alterar evidências para que pareçam diferentes do que foi constatado;</li>
+    <li>divulgar dados pessoais de pessoas fiscalizadas ou de terceiros fora dos canais oficiais do órgão.</li>
+  </ul>
+
+  <h2>4. Responsabilidade pelos registros e documentos</h2>
+  <p>Os registros, fotografias, documentos e relatórios produzidos na Iara pertencem ao órgão que os produz. O conteúdo de cada documento é de responsabilidade de quem o revisa e assina, conforme as normas do órgão.</p>
+  <p>O sistema organiza as evidências e registra localização, data, hora e um resumo criptográfico de cada captura. Esses mecanismos têm caráter indicativo e não constituem, por si, cadeia de custódia probatória formal.</p>
+
+  <h2>5. Inteligência artificial</h2>
+  <p>[MANTENHA ESTA SEÇÃO SOMENTE SE A INTELIGÊNCIA ARTIFICIAL ESTIVER LIGADA NA INSTALAÇÃO.]</p>
+  <p>Algumas funções usam inteligência artificial para ler documentos e fotografias, transcrever áudios, redigir trechos de relatório e sugerir revisões. O resultado é uma sugestão: ele aparece destacado, pode conter erros e precisa ser conferido e aprovado por um usuário antes de o relatório ser exportado. A inteligência artificial não decide nada sobre o procedimento de fiscalização.</p>
+
+  <h2>6. Informações de outras fontes</h2>
+  <p>Alertas de desmatamento, imóveis rurais, embargos, autorizações, limites municipais e camadas de risco vêm de bases públicas e de parceiros, como INPE, SICAR, IBAMA, SINAFLOR, IBGE e OpenStreetMap. Elas podem conter atrasos, lacunas ou erros da própria fonte e servem como referência para o trabalho, sem substituir a verificação em campo ou a consulta à fonte oficial.</p>
+
+  <h2>7. Disponibilidade</h2>
+  <p>Funções podem mudar, ser acrescentadas ou retiradas. O aplicativo funciona sem internet e guarda os registros no aparelho até que haja conexão para enviá-los; até lá, eles existem somente no aparelho. Podem ocorrer interrupções para manutenção ou por falha de provedores. Recomenda-se manter o aplicativo atualizado e conferir que os registros chegaram ao servidor.</p>
+
+  <h2>8. Privacidade</h2>
+  <p>O tratamento de dados pessoais na Iara é descrito na <a href="/privacidade.html">Política de privacidade</a>.</p>
+
+  <h2>9. Alterações destes termos</h2>
+  <p>Estes termos poderão ser atualizados sempre que necessário. As alterações serão publicadas nesta página, com atualização da data no topo do documento.</p>
+
+  <h2>10. Contato</h2>
+  <p>Dúvidas sobre estes termos podem ser enviadas a [NOME DO ÓRGÃO], pelo endereço <a href="mailto:[E-MAIL DE CONTATO]">[E-MAIL DE CONTATO]</a>. Estes termos são regidos pela legislação brasileira.</p>
+</main>
+
+<footer>
+  <div class="faixa">[NOME DO ÓRGÃO]. <a href="/privacidade.html" style="color: inherit;">Política de privacidade</a>. <a href="/" style="color: inherit;">Voltar à Iara</a></div>
+</footer>
+
+</body>
+</html>

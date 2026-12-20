@@ -1,0 +1,186 @@
+# Pipeline diário de atualização das bases territoriais.
+#
+# O recálculo de prioridade NÃO acontece aqui de propósito: em Altamira ele
+# passa de 1000s e o gateway REST derruba a conexão; dentro do banco roda em
+# ~74s. Quem dispara é o pg_cron, e desde a migração 0049 ele persegue a carga
+# a cada 15 minutos (job `recalculo-apos-carga`), além do diário das 06:30 UTC
+# da migração 0033. Por isso o horário desta carga deixou de ser crítico.
+#
+# Estradas e PrevisIA ficam fora: são dados anuais do Imazon, carga manual.
+# Segredos necessários no repositório: SUPABASE_URL e SUPABASE_SERVICE_KEY.
+#
+# ⚠ PORTADO DE novelo-io/sumauma-gui EM 19/08/2026, e o de lá está desligado (schedule comentado, última execução 19/08).
+# A sobreposição é de propósito: a carga é idempotente por município e por fonte,
+# então rodar duas vezes não duplica nada, e um dia de dado parado custa mais que
+# minuto de runner. Desligar o do repositório congelado a partir de 20/08, e
+# comentando o `schedule` de lá, não apagando o arquivo, para o histórico de
+# execuções continuar legível. Ver ADR 0006 no imazon-kb.
+
+name: atualizar dados
+
+on:
+  schedule:
+    # Duas rodadas por dia. A segunda existe porque o PAMGIA responde 403 por
+    # WAF de forma intermitente (15/08: recusou às 05:13 e voltou 4h26 depois),
+    # e a carga é idempotente por município e por fonte, então repetir não
+    # duplica nada.
+    #
+    # Minuto quebrado de proposito (29/08/2026). O cron do Actions e fila de
+    # melhor esforco e a carga se concentra em minuto redondo; ':30' custava de
+    # +20 a +42 min de espera nos sete dias medidos, e a partir de 27/08 passou
+    # a horas, com o slot das 04:30 de 28/08 descartado inteiro. Nao e problema
+    # de cota: run por push comecava com ZERO segundo de espera nos mesmos dias,
+    # e limite de gasto travaria as duas. Se em uma semana a espera nao cair,
+    # a causa e da fila do GitHub e nao ha o que fazer daqui.
+    - cron: '7 5 * * *'
+    - cron: '41 13 * * *'
+  workflow_dispatch:
+
+jobs:
+  # Sem os segredos do banco (uma cópia nova do repositório, um fork), a carga
+  # pula em vez de falhar todo dia e abrir a issue de falha. Segredo não pode
+  # ir num `if:` de job, por isso ele é lido aqui e passado como saída.
+  segredos:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.conferir.outputs.ok }}
+    steps:
+      - id: conferir
+        env:
+          TEM_URL: ${{ secrets.SUPABASE_URL != '' }}
+          TEM_CHAVE: ${{ secrets.SUPABASE_SERVICE_KEY != '' }}
+        run: |
+          if [ "$TEM_URL" = "true" ] && [ "$TEM_CHAVE" = "true" ]; then
+            echo "ok=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Carga pulada: defina SUPABASE_URL e SUPABASE_SERVICE_KEY nos segredos do repositório."
+            echo "ok=nao" >> "$GITHUB_OUTPUT"
+          fi
+
+  atualizar:
+    needs: segredos
+    if: needs.segredos.outputs.ok == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: write
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      EXTRACAO_DIR: ${{ github.workspace }}/extracao
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Dependências
+        run: pip install pyshp
+
+      - name: Extrair fontes abertas (DETER, SICAR, embargos do IBAMA, SINAFLOR)
+        run: python etl/extrair_fontes.py
+
+      # A lista sai dos órgãos cadastrados no banco (etl/municipios.py).
+      # Atribuir antes do laço: um `for m in $(...)` engoliria a falha da
+      # consulta e a carga sairia verde sem carregar nada.
+      - name: Municípios dos órgãos cadastrados
+        working-directory: etl
+        run: |
+          lista=$(python municipios.py)
+          echo "Municípios: $(echo $lista)"
+          { echo 'MUNICIPIOS<<FIM'; echo "$lista"; echo 'FIM'; } >> "$GITHUB_ENV"
+
+      - name: Extrair autos do PAMGIA e áreas embargadas por município
+        working-directory: etl
+        run: |
+          for m in $MUNICIPIOS; do
+            python extrair_autos_pamgia.py --municipio "$m"
+            python extrair_embargo_areas.py --municipio "$m"
+          done
+
+      - name: Carregar no Supabase
+        working-directory: etl
+        run: |
+          for m in $MUNICIPIOS; do
+            python carregar.py --municipio "$m" \
+              --so car,deter,embargos,embargo_areas,autos,sinaflor --sem-recalculo
+          done
+
+      - name: Vigia de RLS
+        run: python etl/checar_rls.py
+
+      # Roda DEPOIS da carga porque mede o banco, não o scraper: em 27/08 a
+      # execução saiu verde com DETER fora em 3 municípios, SICAR fora nos 4 e
+      # IBAMA em 403 nos 4, e nenhum carimbo de fonte_atualizacao andou. Falha
+      # parcial de extração não aborta a extração de propósito - o dado bom
+      # ainda entra - e chega aqui pelo _extracao_falhou.txt.
+      - name: Vigia de frescor
+        run: python etl/checar_frescor.py
+
+      # Em 18/08/2026 esta carga quebrou e ficou dois dias falhando sem que
+      # ninguém visse: o e-mail de falha do GitHub não chega a quem olha, e o
+      # repositório onde ela rodava estava rotulado como congelado. Uma issue
+      # aparece no lugar em que as pessoas de fato entram.
+      #
+      # ⚠ Até 19/09/2026 era uma issue NOVA por falha, de propósito, para a
+      # sequência de falhas ficar visível. O efeito real foi o contrário: 15
+      # issues abertas com o mesmo título entre 24/08 e 19/09, nenhuma fechada,
+      # e o único sinal que importava - o `40P01 deadlock detected` de 10/09 -
+      # passou sem leitura no meio de 14 títulos idênticos. A sequência continua
+      # visível, agora como comentários na MESMA issue, que é onde ela se lê
+      # como sequência em vez de ruído.
+      - name: Abrir ou atualizar a issue de falha
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create carga-diaria \
+            --repo "$GITHUB_REPOSITORY" \
+            --color B60205 \
+            --description "Falha da carga diária de dados" \
+            --force
+
+          corpo="A execução ${GITHUB_RUN_ID} do workflow \`atualizar dados\` falhou em $(date -u '+%d/%m/%Y %H:%M UTC').
+
+          Log: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          Enquanto isto não for resolvido, o banco serve dado da última carga bem
+          sucedida. Conferir com:
+
+          \`\`\`sql
+          select fonte, max(executado_em) from fonte_atualizacao group by fonte;
+          \`\`\`
+
+          O carimbo de atualização não avança quando a carga falha, então a
+          interface mostra a data velha, e não uma data errada."
+
+          numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --label carga-diaria --limit 1 --json number --jq '.[0].number // empty')
+
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --repo "$GITHUB_REPOSITORY" --body "$corpo"
+            echo "Falha registrada na issue #$numero (já aberta)."
+          else
+            gh issue create \
+              --repo "$GITHUB_REPOSITORY" \
+              --label carga-diaria \
+              --title "Carga diária falhando desde $(date -u '+%d/%m/%Y %H:%M UTC')" \
+              --body "$corpo"
+          fi
+
+      # Fechar sozinha é o que impede a fila de aviso morto. Quem lê a issue vê
+      # a sequência inteira nos comentários e o fechamento com a rodada que
+      # voltou verde.
+      - name: Fechar a issue de falha quando a carga voltar
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for numero in $(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --label carga-diaria --limit 20 --json number --jq '.[].number'); do
+            gh issue close "$numero" --repo "$GITHUB_REPOSITORY" --reason completed \
+              --comment "A execução ${GITHUB_RUN_ID} passou verde em $(date -u '+%d/%m/%Y %H:%M UTC'); a carga voltou.
+
+          Log: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          done

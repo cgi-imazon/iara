@@ -1,0 +1,48 @@
+# Carga do limite municipal do IBGE (o tracejado do Mapa), à mão.
+#
+# Fica fora do cron de propósito (ver `carregar_limites` em etl/carregar.py): a
+# malha é anual. Rodar quando o IBGE publicar malha nova ou quando entrar
+# município novo. A tabela `limite_municipal` existia em produção desde a 0092
+# (19/09/2026) e ficou vazia até 19/10/2026, porque ninguém tinha rodado a carga:
+# a legenda do Mapa prometia o tracejado e ele nunca aparecia.
+#
+# Disparar: gh workflow run carregar-limites.yml --ref main
+# Segredos: SUPABASE_URL e SUPABASE_SERVICE_KEY, os mesmos da carga diária.
+
+name: carregar limites municipais
+
+on:
+  workflow_dispatch:
+
+jobs:
+  limites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      EXTRACAO_DIR: ${{ github.workspace }}/extracao
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      # O carregar.py exige a pasta de extração do município mesmo quando a
+      # fonte (o IBGE) é buscada na hora; vazia basta. A lista sai dos órgãos
+      # cadastrados no banco (etl/municipios.py).
+      - name: Pastas de extração vazias
+        working-directory: etl
+        run: |
+          pastas=$(python municipios.py --pastas)
+          while IFS= read -r p; do [ -n "$p" ] && mkdir -p "$EXTRACAO_DIR/$p"; done <<< "$pastas"
+
+      - name: Carregar o limite dos municípios
+        working-directory: etl
+        run: |
+          lista=$(python municipios.py)
+          for m in $lista; do
+            python carregar.py --municipio "$m" --so limites --sem-recalculo
+          done

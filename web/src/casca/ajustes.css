@@ -1,0 +1,775 @@
+/* Ajustes da versão B (08/10/2026): subnavegação à esquerda, seção à direita.
+ * Mesmo vocabulário do casca.css e da Bancada dos Relatórios.
+ *
+ * ⚠ O estilos.css é global: pinta todo `button` de verde sólido com 48px de
+ * altura, faz de todo `label` um grid e dá fundo bege a todo `input`. Tudo
+ * aqui vive sob .aj-b, e o primeiro bloco desfaz esses globais; cada peça
+ * redesenha o seu a partir do zero.
+ */
+
+.aj-b {
+  flex: 1;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  background: #f7f8f6;
+  color: #1f3d33;
+  font: 14px/1.5 Mulish, system-ui, sans-serif;
+}
+
+.aj-b button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.aj-b button:disabled {
+  cursor: default;
+}
+
+.aj-b label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: inherit;
+  color: inherit;
+}
+
+.aj-b input {
+  font: inherit;
+  min-height: 0;
+}
+
+.aj-b ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* O foco visível do global usa :where e perde para o reset acima; volta aqui. */
+.aj-b :is(button, input, [tabindex]):focus-visible {
+  outline: 3px solid #2b4670;
+  outline-offset: 2px;
+}
+
+.aj-b .mono,
+.aj-b code {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 500;
+}
+
+/* -------------------------------------------------------- subnavegação */
+
+.aj-sub {
+  background: #fbfcfa;
+  border-right: 1px solid #d3d7d2;
+  padding: 26px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aj-sub h2 {
+  font: 600 22px 'Roboto Slab', Georgia, serif;
+  margin: 0 0 2px 10px;
+  color: #1f3d33;
+}
+
+.aj-orgao {
+  margin: 0 0 14px 10px;
+  font-size: 12.5px;
+  color: #6f7c74;
+}
+
+.aj-b .aj-sub button {
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  color: #6f7c74;
+}
+
+.aj-b .aj-sub button:hover {
+  color: #1f3d33;
+}
+
+.aj-b .aj-sub button.on {
+  background: #fff;
+  color: #1f3d33;
+  box-shadow: inset 0 0 0 1px #e2e5e1;
+}
+
+/* ---------------------------------------------------------- conteúdo */
+
+.aj-cont {
+  padding: 28px 34px 60px;
+  max-width: 980px;
+  min-width: 0;
+}
+
+.aj-cont h3 {
+  font: 600 20px 'Roboto Slab', Georgia, serif;
+  margin: 0 0 2px;
+  color: #1f3d33;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.aj-explica {
+  margin: 0 0 16px;
+  color: #6f7c74;
+  font-size: 13px;
+}
+
+.aj-rot {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c877f;
+}
+
+.aj-nota {
+  margin: 8px 0 0;
+  color: #6f7c74;
+  font-size: 13px;
+}
+
+.aj-vazio {
+  padding: 14px 16px;
+  color: #6f7c74;
+  font-size: 13px;
+}
+
+.aj-cartao {
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  border-radius: 14px;
+}
+
+.aj-aviso {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+}
+
+.aj-aviso.ok {
+  background: #e3eee8;
+  border: 1px solid #c4dacd;
+  color: #2f5a49;
+}
+
+.aj-aviso.erro {
+  background: #fbede8;
+  border: 1px solid #ecc6bb;
+  color: #7a2a1c;
+}
+
+.aj-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eceeea;
+  color: #1f3d33;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.aj-chip {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aj-chip.verde { background: #e3eee8; color: #2f5a49; }
+.aj-chip.cinza { background: #eaecea; color: #5a665e; }
+
+.aj-ponto {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.aj-ponto.ok { background: #5fa585; }
+.aj-ponto.at { background: #e0a43a; }
+.aj-ponto.nd { background: #c5c9c5; }
+
+/* Um estilo de botão primário (verde cheio) e um de link. */
+.aj-b .aj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #cfd8d2;
+  background: #fff;
+  color: #2e5446;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.aj-b .aj-btn.pri {
+  background: #2e5446;
+  border-color: #2e5446;
+  color: #fff;
+}
+
+.aj-b .aj-btn.pri:hover:not(:disabled) {
+  background: #335549;
+}
+
+.aj-b .aj-btn:disabled {
+  opacity: 0.55;
+}
+
+.aj-b .aj-link {
+  color: #2e5446;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.aj-b .aj-link.fraco {
+  color: #6f7c74;
+}
+
+.aj-b .aj-link:disabled {
+  color: #a6b1aa;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------- equipe */
+
+.aj-senha {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  /* sem tarja lateral (B3, 03/12): borda inteira e fundo claro */
+  border: 1px solid #b9cbc2;
+  border-radius: 12px;
+  background: #f1f6f3;
+}
+
+.aj-senha .aj-rot {
+  display: block;
+}
+
+.aj-senha code {
+  display: inline-block;
+  margin: 4px 0 2px;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: #1f3d33;
+  user-select: all;
+}
+
+.aj-senha p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #425048;
+}
+
+.aj-eq li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 130px 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eaecea;
+}
+
+.aj-eq.com-acoes li {
+  grid-template-columns: var(--eq-cols, 34px minmax(0, 1fr) minmax(0, 1.2fr) 100px 140px 130px 170px);
+}
+
+/* Colunas alargadas além da tela: a lista rola de lado, em vez de espremer. */
+.aj-eq.com-acoes.ajustada {
+  overflow-x: auto;
+}
+
+.aj-eq.com-acoes.ajustada li {
+  width: max-content;
+  min-width: 100%;
+}
+
+.aj-eq li.cab .aj-col {
+  position: relative;
+  white-space: nowrap;
+}
+
+.aj-eq .aj-pegador {
+  position: absolute;
+  top: -10px;
+  bottom: -8px;
+  right: -8px;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.aj-eq .aj-pegador::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 4px;
+  width: 1px;
+  background: #d3d7d2;
+}
+
+.aj-eq .aj-pegador:hover::after {
+  background: #2e5446;
+  width: 2px;
+}
+
+/* Cabeçalho das colunas: só na visão da coordenação, que tem e-mail e uso. */
+.aj-eq li.cab {
+  padding-top: 10px;
+  padding-bottom: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7b867f;
+  background: #f4f6f4;
+}
+
+.aj-eq .em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #425048;
+}
+
+.aj-eq .uso {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  color: #425048;
+}
+
+/* "equipe da Iara" não é ação: fica sempre visível, em tom de nota. */
+.aj-eq .acs.fixo {
+  opacity: 1;
+  font-size: 12px;
+  color: #7b867f;
+}
+
+.aj-eq li.aj-vazio {
+  display: block;
+}
+
+.aj-eq li:last-child {
+  border-bottom: 0;
+}
+
+.aj-eq li.off > :not(.acs) {
+  opacity: 0.55;
+}
+
+.aj-eq .nm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.aj-eq .nm b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aj-eq .voce {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6f7c74;
+  background: #eef0ee;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.aj-eq .sit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #425048;
+}
+
+/* As ações aparecem ao passar o mouse (desenho aprovado), mas também ao
+   chegar pelo teclado e sempre em tela de toque, onde não existe "passar". */
+.aj-eq .acs {
+  display: flex;
+  gap: 14px;
+  white-space: nowrap;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.aj-eq li:hover .acs,
+.aj-eq li:focus-within .acs {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .aj-eq .acs {
+    opacity: 1;
+  }
+}
+
+.aj-convite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto;
+  gap: 10px;
+  align-items: end;
+  padding: 14px 16px;
+  background: #f9fbf9;
+  border-bottom: 1px solid #e2e5e1;
+  border-radius: 14px 14px 0 0;
+}
+
+.aj-b .aj-convite input {
+  border: 1px solid #d3d7d2;
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: #fff;
+  font-size: 14px;
+  color: #1f3d33;
+  width: 100%;
+}
+
+.aj-b .aj-convite input:focus {
+  border-color: #2e5446;
+}
+
+.aj-convite .papel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aj-seg {
+  display: inline-flex;
+  background: #eceeea;
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.aj-b .aj-seg button {
+  border-radius: 7px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6f7c74;
+}
+
+.aj-b .aj-seg button.on {
+  background: #fff;
+  color: #1f3d33;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* -------------------------------------------------------------- bases */
+
+/* A mesma área de soltar da Bancada (.rb-soltar), no lugar do "Choose File". */
+.aj-soltar {
+  border: 2px dashed #b9cbc2;
+  background: #f8faf7;
+  border-radius: 14px;
+  padding: 24px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  color: #4d5a52;
+  font-size: 13px;
+}
+
+.aj-soltar:hover,
+.aj-soltar.sobre {
+  border-color: #2e5446;
+  background: #f1f6f3;
+}
+
+.aj-soltar.ocupado {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.aj-soltar b {
+  font-size: 15px;
+  color: #1f3d33;
+}
+
+.aj-soltar .mais {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eceeea;
+  color: #2e5446;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.aj-b .aj-arqs {
+  margin-top: 12px;
+}
+
+.aj-arqs li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #e2e5e1;
+  font-size: 13.5px;
+}
+
+.aj-arqs li.aj-vazio {
+  display: block;
+  border-bottom: 0;
+}
+
+.aj-arqs .ext {
+  flex: none;
+  min-width: 38px;
+  text-align: center;
+  font: 500 10.5px 'Geist Mono', monospace;
+  background: #eceeea;
+  border-radius: 5px;
+  padding: 3px 6px;
+  color: #6f7c74;
+  text-transform: uppercase;
+}
+
+.aj-arqs .nm {
+  flex: 1;
+  min-width: 0;
+}
+
+.aj-arqs .nm b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aj-arqs .u,
+.aj-fontes .u {
+  display: block;
+  font-size: 12px;
+  color: #6f7c74;
+}
+
+.aj-arqs .tam {
+  flex: none;
+  font: 500 12px 'Geist Mono', monospace;
+  color: #6f7c74;
+}
+
+/* ------------------------------------------------------------- fontes */
+
+.aj-fontes li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 16px;
+  border-bottom: 1px solid #eaecea;
+}
+
+.aj-fontes li.aj-vazio {
+  display: block;
+}
+
+.aj-fontes li:last-child {
+  border-bottom: 0;
+}
+
+.aj-fontes .q {
+  font: 500 12px 'Geist Mono', monospace;
+  color: #6f7c74;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.aj-fontes .q .aj-rot {
+  display: block;
+  font-family: Mulish, sans-serif;
+  font-size: 10px;
+}
+
+/* ---------------------------------------------------------- município */
+
+.aj-mun {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+}
+
+/* Disco claro como o da barra lateral: os brasões têm cor e foram desenhados
+   para fundo branco. */
+.aj-mun .disco {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fbfcfa;
+  border: 1px solid #e2e5e1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.aj-mun .disco img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.aj-mun .disco .sigla {
+  font: 700 18px Mulish, sans-serif;
+  color: #1f3d33;
+}
+
+.aj-mun dl {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.aj-mun dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .aj-b {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aj-sub {
+    border-right: 0;
+    border-bottom: 1px solid #d3d7d2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .aj-sub h2,
+  .aj-orgao {
+    width: 100%;
+  }
+
+  .aj-cont {
+    padding: 20px 16px 40px;
+  }
+
+  .aj-eq li,
+  .aj-eq.com-acoes li {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+
+  .aj-eq li.cab {
+    display: none;
+  }
+
+  .aj-eq .em,
+  .aj-eq .uso,
+  .aj-eq .sit,
+  .aj-eq .acs {
+    grid-column: 2 / -1;
+    opacity: 1;
+    justify-content: flex-start;
+  }
+
+  .aj-convite,
+  .aj-mun dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.aj-minha {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  padding: 16px;
+}
+
+.aj-b .aj-minha input {
+  border: 1px solid #d3d7d2;
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: #fff;
+  font-size: 14px;
+  color: #1f3d33;
+  width: 100%;
+}
+
+.aj-b .aj-minha input:focus {
+  border-color: #2e5446;
+}
+
+.aj-minha .aj-nota,
+.aj-minha .aj-aviso {
+  margin: 0;
+}
+
+.aj-minha-acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Gerenciar equipe: tela de uma coluna só, sem a subnavegação de Ajustes. */
+.aj-b.aj-uma {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A Equipe usa a largura toda: o teto de 980px de Ajustes cortava o e-mail. */
+.aj-b.aj-uma .aj-cont {
+  max-width: 1400px;
+}
+
+.aj-senha-valor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Senha provisória ainda não trocada: terracota enquanto vale, tijolo vencida. */
+.aj-eq .aj-prov {
+  flex-basis: 100%;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #a8623a;
+}
+.aj-eq .aj-prov.venceu {
+  color: #a03b28;
+}

@@ -1,0 +1,67 @@
+# Node
+node_modules/
+dist/
+web-build/
+
+# Expo
+.expo/
+expo-env.d.ts
+.metro-health-check*
+# pastas nativas geradas por prebuild (o plugin de assinatura vive em app/plugins/)
+/app/ios
+/app/android
+app/builds/
+*.apk
+*.aab
+
+# Chaves de assinatura: nunca no git (vivem em ~/samauma-chaves/)
+*.jks
+*.p8
+*.p12
+*.key
+*.keystore
+*.mobileprovision
+*.pem
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Saída do ETL (pacotes de mapa gerados; a fonte da verdade é o Storage)
+etl/dados/
+# Arquivos baixados das fontes (EXTRACAO_DIR padrão)
+etl/extracao/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.exemplo
+
+# TypeScript
+*.tsbuildinfo
+
+# Editor e SO
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Outros
+deprec/
+# Estado local do CLI do Supabase: contém as chaves do stack de dev (docker.env)
+supabase/.temp/
+*.xcarchive
+app/rodar-teste-branch.sh
+app/rodar-teste-local.sh
+
+# trava do LibreOffice enquanto o arquivo está aberto
+.~lock.*#
+
+# saida de comando e arquivos temporarios (dev-checks.log entrou num commit por engano)
+*.log
+.tmp-*
+
+# Configuração local do Claude Code
+.claude/

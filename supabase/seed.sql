@@ -1,0 +1,21 @@
+-- Semente das branches de preview.
+--
+-- Toda branch de preview nasce SEM DADO e é semeada uma vez, na criação, com o
+-- que estiver aqui. Reexecutar exige apagar a branch e reabrir o pull request.
+--
+-- Este arquivo está deliberadamente vazio de dados, e isso é uma decisão em
+-- aberto, não esquecimento. Sem semente, a branch sobe com as 56 migrações e
+-- zero linha: serve para validar migração, autenticação e build, e NÃO serve
+-- para validar a ficha do alerta, o grounding, os cruzamentos nem os
+-- denominadores, que são justamente o que precisa de olho.
+--
+-- O que trava a decisão: copiar produção significa levar PII de infrator (nome,
+-- CPF/CNPJ, número de auto) para um ambiente efêmero com menos controle. A
+-- liberação de anonimização que existe hoje cobre apenas processos arquivados
+-- de Paragominas, e é do hackathon. O caminho honesto é um extrato anonimizado
+-- gerado por script, não uma cópia.
+--
+-- Enquanto isso não existir, não escrever aqui dado sintético que se pareça com
+-- fiscalização real: alerta inventado num ambiente de teste vira captura de tela
+-- em reunião, e a convenção do repositório é não usar dado sintético onde existe
+-- dado real extraído.

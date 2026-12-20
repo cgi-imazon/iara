@@ -1,0 +1,4 @@
+app/
+supabase/
+.git/
+*.xcarchive

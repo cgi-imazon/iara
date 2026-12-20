@@ -1,0 +1,1822 @@
+/* Casca da versão B do redesenho (08/10/2026): barra lateral escura à
+ * esquerda, conteúdo à direita. Tokens da Bancada dos Relatórios.
+ *
+ * ⚠ O estilos.css pinta todo `button` de verde sólido e posiciona todo
+ * `aside` como painel flutuante. Por isso a barra é <nav>, não <aside>, e
+ * cada regra aqui vive sob .b-app / .b-lado / .b-inicio.
+ */
+
+.aplicacao.b-app {
+  flex-direction: row;
+}
+
+.b-corpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ---------------------------------------------------------- barra lateral */
+
+.b-lado {
+  flex: none;
+  width: 232px;
+  background: #1f3d33;
+  color: #e6ece8;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px 14px;
+  transition: width 0.18s ease;
+  position: relative;
+  z-index: 6;
+}
+
+.b-lado button {
+  font: inherit;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.b-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 14px;
+  min-width: 0;
+}
+
+.b-marca .nome {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+
+.b-marca .icone {
+  display: none;
+  width: 32px;
+  height: 32px;
+}
+
+.b-lado.recolhido .b-marca .icone {
+  display: block;
+}
+
+/* O órgão que acessou, com o brasão: pedido do Flávio em 08/10, "precisa estar
+   em algum lugar". O brasão vai num disco claro porque os PNGs têm cor e foram
+   desenhados para fundo branco. */
+.b-orgao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(236, 238, 236, 0.08);
+  min-width: 0;
+}
+
+.b-orgao .disco {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fbfcfa;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.b-orgao .disco img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.b-orgao .disco .sigla {
+  font: 700 12px Mulish, sans-serif;
+  color: #1f3d33;
+}
+
+.b-orgao .txt {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.b-orgao .txt b {
+  display: block;
+  font-size: 13.5px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.b-orgao .txt span {
+  font-size: 11.5px;
+  color: #a9b9b0;
+}
+
+.b-orgao select {
+  width: 100%;
+  margin-top: 2px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #4a6657;
+  border-radius: 7px;
+  padding: 2px 4px;
+  font: 600 12.5px Mulish, sans-serif;
+  min-height: 0;
+}
+
+.b-orgao select option {
+  color: #1f3d33;
+}
+
+.b-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.b-nav button,
+.b-nav a.b-externo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: none;
+  color: #c5d1ca;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.b-nav button svg {
+  flex: none;
+}
+
+.b-nav button .c {
+  margin-left: auto;
+  background: #3b5b8c;
+  color: #fff;
+  border-radius: 99px;
+  font-size: 11px;
+  padding: 0 7px;
+}
+
+.b-nav a.b-externo {
+  text-decoration: none;
+}
+
+/* o ícone de "abre em outra aba" vai à direita e menor, como o contador */
+.b-nav a.b-externo .ext {
+  margin-left: auto;
+  display: flex;
+  opacity: 0.75;
+}
+
+.b-nav a.b-externo .ext svg {
+  width: 14px;
+  height: 14px;
+}
+
+.b-nav button:hover,
+.b-nav a.b-externo:hover {
+  background: #2d4a3d;
+}
+
+.b-nav button.on {
+  /* B3: item ativo em limão translúcido com filete limão, como no simulador
+     aprovado (uxui/redesign-iara/b3-colete-de-campo.html) */
+  background: rgba(198, 222, 58, 0.14);
+  color: #dcee7a;
+  box-shadow: inset 3px 0 0 #c6de3a;
+}
+
+.b-baixo {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.b-eu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 0;
+  border-top: 1px solid #34503f;
+  font-size: 12px;
+  min-width: 0;
+}
+
+/* Termos e privacidade: sempre à mão, no pé, em qualquer tela */
+.b-docs {
+  margin: 0;
+  padding: 8px 8px 0;
+  font-size: 11px;
+  color: #9fb1a7;
+}
+
+.b-docs a {
+  color: #cdd8d1;
+}
+
+.b-lado.recolhido .b-docs {
+  display: none;
+}
+
+.b-eu .quem {
+  min-width: 0;
+  flex: 1;
+  color: #a9b9b0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.b-eu .quem b {
+  display: block;
+  color: #fff;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.b-eu .sair {
+  border: 0;
+  background: none;
+  color: #a9b9b0;
+  text-decoration: underline;
+  padding: 0;
+  font-size: 12.5px;
+}
+
+/* Recolher: a barra vira um trilho de ícones, nunca some. O botão fica no
+   topo, ao lado da marca, dentro da barra (na borda ele invadia o título da
+   tela ao lado); recolhida, ele desce para baixo da folha, no mesmo trilho. */
+.b-topo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.b-topo .b-marca {
+  flex: 1;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.b-recolher {
+  flex: none;
+  margin-top: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #4a6657 !important;
+  background: transparent !important;
+  color: #c5d1ca !important;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+}
+
+.b-recolher:hover {
+  background: #2d4a3d !important;
+  color: #fff !important;
+}
+
+.b-lado.recolhido .b-topo {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.b-lado.recolhido .b-topo .b-marca {
+  padding: 2px 0 0;
+}
+
+.b-lado.recolhido {
+  width: 64px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.b-lado.recolhido .b-marca .nome,
+.b-lado.recolhido .b-orgao .txt,
+.b-lado.recolhido .b-nav .rotulo,
+.b-lado.recolhido .b-nav .c,
+.b-lado.recolhido .b-eu .quem,
+.b-lado.recolhido .b-eu .sair {
+  display: none;
+}
+
+.b-lado.recolhido .b-marca {
+  padding: 2px 0 14px;
+  justify-content: center;
+}
+
+.b-lado.recolhido .b-orgao {
+  padding: 4px 0;
+  justify-content: center;
+  background: none;
+}
+
+.b-lado.recolhido .b-nav a.b-externo .ext {
+  display: none;
+}
+
+.b-lado.recolhido .b-nav button,
+.b-lado.recolhido .b-nav a.b-externo {
+  justify-content: center;
+  padding: 10px 0;
+  position: relative;
+}
+
+/* O contador não cabe no trilho: vira um ponto sobre o ícone. */
+.b-lado.recolhido .b-nav button.tem-c::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b5b8c;
+}
+
+.b-lado.recolhido .b-eu {
+  justify-content: center;
+  padding: 10px 0 0;
+}
+
+.b-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #eceeea;
+  color: #1f3d33;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex: none;
+}
+
+/* ------------------------------------------------------------- mapa (B) */
+/* A lista de alertas deixa de flutuar: é coluna fixa, colada na barra, como a
+   de Ocorrências. A ficha do alerta é que flutua, sobre o mapa, logo à
+   direita da lista (pedido de 08/10). */
+
+.b-app .palco {
+  display: flex;
+}
+
+/* Sem isto o display:flex acima vence o [hidden] e o mapa aparece debaixo de
+   Ocorrências e Ajustes. */
+.b-app .palco[hidden] {
+  display: none;
+}
+
+.b-app .palco > aside {
+  position: relative;
+  inset: auto;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  flex: none;
+  width: 380px;
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid #e2e5e1;
+  box-shadow: none;
+}
+
+.b-app .palco > main {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.b-app .palco > .detalhe {
+  left: 392px;
+  top: 12px;
+  bottom: 12px;
+  width: 380px;
+  border-radius: 14px;
+  border: 1px solid #e2e5e1;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28);
+}
+
+/* Lista recolhida: a ficha encosta na borda do mapa. */
+.b-app .palco.recolhido > .detalhe,
+.b-app .palco > aside[hidden] ~ .detalhe {
+  left: 12px;
+}
+
+.b-app .palco .chip-alertas {
+  top: 12px;
+  left: 12px;
+}
+
+/* ---------------------------------------------------------------- início */
+
+.b-inicio {
+  padding: 26px 30px 40px;
+  max-width: 1500px;
+  width: 100%;
+}
+
+.b-inicio button {
+  font: inherit;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.b-saud {
+  font: 500 15px Mulish, sans-serif;
+  color: #77847c;
+  margin: 0;
+}
+
+.b-manchete {
+  font: 500 26px/1.32 'Roboto Slab', Georgia, serif;
+  margin: 4px 0 20px;
+  max-width: 1050px;
+}
+
+.b-manchete em {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, rgba(198, 222, 58, 0.5) 62%);
+}
+
+.b-carregando {
+  color: #a6b1aa;
+}
+
+.b-erro {
+  color: #7a2a1c;
+  background: #fbede8;
+  border: 1px solid #ecc6bb;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.b-rot {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c877f;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.b-sub {
+  color: #77847c;
+  font-size: 12.5px;
+}
+
+.b-i {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.4px solid #a6b1aa;
+  color: #77847c;
+  font: 700 10px 'Roboto Slab', Georgia, serif; /* o mesmo "i" dos relatórios */
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: help;
+}
+
+.b-i-pop {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -10px;
+  width: 270px;
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  padding: 10px 12px;
+  font: 400 12.5px/1.45 Mulish, sans-serif;
+  color: #1f3d33;
+  z-index: 20;
+}
+
+.b-i:hover .b-i-pop,
+.b-i:focus .b-i-pop {
+  display: block;
+}
+
+.b-cart {
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.b-cart .cc {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e5e1;
+}
+
+.b-cart .cc h3 {
+  margin: 0;
+  font: 600 16px 'Roboto Slab', Georgia, serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #1f3d33;
+}
+
+.b-cart .cc .dir {
+  margin-left: auto;
+}
+
+.b-link {
+  border: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+  color: #2e5446 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+.b-vazio {
+  padding: 16px;
+  color: #77847c;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ------------------------------------------- início, versão 2 (12/10) */
+/* "Painel enxuto" do simulador-inicio-repensado.html. Tudo sob .b-inicio: o
+   estilos.css pinta todo button de verde e todo label como grade. */
+
+.b-inicio button:not(.b-link) {
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-weight: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.b-inicio .b-manchete {
+  margin: 4px 0 6px;
+}
+
+/* Fonte e data de cada número: letra pequena, discreta, sempre presente. */
+.b-fonte {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #8a958e;
+  letter-spacing: 0.01em;
+}
+
+.b-fonte::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid #8a958e;
+  margin-right: 5px;
+  vertical-align: 1px;
+}
+
+/* Só quando o DETER atrasa: a idade das bases não ocupa cartão fixo. */
+.b-aviso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8ebcb;
+  border: 1px solid #e9d39a;
+  color: #5e450c;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  font-size: 13.5px;
+}
+
+.b-aviso .q {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #e9c66b;
+  color: #5e450c;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.b-aviso .b-link {
+  color: #5e450c !important;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.b-kpis3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 14px;
+}
+
+.b-kpi3 {
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  border-radius: 14px;
+  padding: 14px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.b-kpi3 .n {
+  font: 600 34px/1.1 'Roboto Slab', Georgia, serif;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.b-kpi3 .n small {
+  font: 600 13px Mulish, sans-serif;
+  color: #77847c;
+}
+
+.b-kpi3 .n .seg2 {
+  font: 600 22px 'Roboto Slab', Georgia, serif;
+  color: #1f3d33;
+}
+
+.b-kpi3 .d {
+  font-size: 12.5px;
+  color: #56645b;
+}
+
+.b-kpi3 .linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.b-kpi3 .pe {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid #ebedeb;
+}
+
+.b-papeis {
+  display: flex;
+  gap: 2px 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #56645b;
+}
+
+.b-papeis b {
+  font: 600 17px 'Roboto Slab', Georgia, serif;
+  color: #1f3d33;
+  margin-right: 3px;
+}
+
+.b-grade2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.b-inicio .b-cart .cc {
+  /* Texto pela linha de base: com o Roboto Slab (B3), centralizar deixava o
+     título 2 px abaixo do subtítulo. Só o ícone ⓘ, que não tem base, centraliza. */
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.b-inicio .b-cart .cc .b-i {
+  align-self: center;
+}
+
+.b-inicio .b-cart .pe {
+  padding: 8px 16px 10px;
+  border-top: 1px solid #ebedeb;
+  margin-top: auto;
+}
+
+.b-inicio .b-cart .pe-ir {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.b-mapa-box {
+  position: relative;
+  flex: 1;
+  min-height: 440px;
+  background: #2b3b2f;
+}
+
+.b-mi-mapa {
+  position: absolute;
+  inset: 0;
+}
+
+.b-mi-mapa .maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+
+.b-leg {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 5;
+  background: rgba(247, 249, 247, 0.95);
+  border-radius: 10px;
+  padding: 6px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11.5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  max-width: calc(100% - 70px);
+}
+
+.b-leg span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.b-pt {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(30, 43, 37, 0.55);
+  flex: none;
+}
+
+.b-pt.emb {
+  border-radius: 2px;
+}
+
+/* Número dos cinco primeiros de "Para onde ir" sobre o mapa. */
+.b-inicio .b-mapa-box .b-mi-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 11px Mulish, sans-serif;
+  color: #1e2b25;
+  border: 2px solid #1e2b25;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.b-inicio .b-mapa-box .b-mi-num.sel {
+  transform: scale(1.35);
+  border-color: #fff;
+  box-shadow: 0 0 0 3px #1e2b25;
+}
+
+.b-mi-balao .maplibregl-popup-content {
+  border-radius: 10px;
+  padding: 7px 10px;
+  font: 12.5px/1.4 Mulish, sans-serif;
+  color: #1f3d33;
+  box-shadow: 0 10px 30px rgba(31, 61, 51, 0.16);
+}
+
+/* Lista "Para onde ir". */
+.b-ir {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.b-ir li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #ebedeb;
+}
+
+.b-ir li:hover {
+  background: #fbfcfa;
+}
+
+.b-ir li.sel {
+  background: #f0f2f0;
+  box-shadow: inset 3px 0 0 #1f3d33;
+}
+
+.b-inicio .b-ir .it {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: start;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.b-ir .num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 11px Mulish, sans-serif;
+  color: #1e2b25;
+  border: 2px solid #1e2b25;
+  margin-top: 1px;
+}
+
+.b-ir .txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.b-ir .t {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.b-ir .t .ha {
+  font: 600 15px 'Roboto Slab', Georgia, serif;
+  margin-left: 6px;
+}
+
+.b-ir .m {
+  font-size: 12.5px;
+  color: #6f7c74;
+  margin: 1px 0 5px;
+}
+
+.b-ir .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.b-ir .abrir {
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+}
+
+.b-ir li:hover .abrir,
+.b-ir li.sel .abrir,
+.b-ir .abrir:focus {
+  opacity: 1;
+}
+
+/* Etiqueta de motivo: laranja é autuação (a cor "com achado" do mapa),
+   magenta é embargo (a cor do embargo), cinza é informação. */
+.b-ach {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #f6e0da;
+  color: #7a2a1c;
+}
+
+.b-ach.embargo {
+  background: #f6e1f8;
+  color: #86198f;
+}
+
+.b-ach.info {
+  background: #eaecea;
+  color: #5a665e;
+  font-weight: 600;
+}
+
+/* Do campo: só categoria, lugar e data. Quem fez não aparece. */
+.b-campo {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.b-inicio .b-campo .f {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.b-campo .ft {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eceeea;
+}
+
+.b-campo .ft img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.b-campo .ft .q {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(20, 30, 25, 0.7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+.b-campo .c {
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.b-campo .l {
+  font-size: 12px;
+  color: #6f7c74;
+}
+
+.b-campo .coord {
+  font: 500 11.5px 'Geist Mono', monospace;
+}
+
+.b-campo .doc {
+  font-size: 11.5px;
+  color: #2e5446;
+  font-weight: 700;
+}
+
+@media (max-width: 1280px) {
+  .b-campo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .b-grade2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .b-kpis3 { grid-template-columns: minmax(0, 1fr); }
+  .b-campo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-inicio .b-manchete { font-size: 21px; }
+}
+
+/* Selo "Versão beta", no pé da barra: o mesmo aviso da tarja, sempre
+   à vista em qualquer tela, aberto por clique. */
+.b-selo {
+  position: relative;
+  align-self: flex-start;
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(185, 198, 219, 0.45) !important;
+  background: rgba(185, 198, 219, 0.12) !important;
+  color: #c5d3ca !important;
+  border-radius: 99px;
+  padding: 3px 11px 3px 9px !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.b-selo::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9c6db;
+}
+
+.b-selo-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: 290px;
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  padding: 12px 14px;
+  font: 400 13px/1.45 Mulish, sans-serif;
+  color: #1f3d33;
+  white-space: normal;
+  text-align: left;
+  z-index: 30;
+}
+
+.b-lado.recolhido .b-selo {
+  margin-left: 0;
+  align-self: center;
+  padding: 0 !important;
+  width: 22px;
+  height: 22px;
+  justify-content: center;
+  font-size: 0 !important;
+  gap: 0;
+}
+
+/* ------------------------------------------------------- camadas do mapa */
+/* Chips de camada no alto, à direita, ao lado do zoom: à esquerda ficariam
+   debaixo da ficha flutuante. Ligado = verde-tinta com o ponto da cor da
+   camada, como no aplicativo; desligado = claro, com o ponto esmaecido. */
+
+.m-camadas {
+  position: absolute;
+  top: 10px;
+  right: 52px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Cores invertidas sobre o satélite (Flávio, 19/10): o verde do ligado sumia
+   na mata e o claro do desligado parecia o escolhido. Ligado é papel claro
+   translúcido; desligado, verde translúcido. Igual ao app (Chip sobreMapa). */
+.m-camadas .m-camada {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 0;
+  padding: 4px 11px 4px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(247, 249, 247, 0.8);
+  color: #1f3d33;
+  font: 700 11.5px Mulish, sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m-camadas .m-camada i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.m-camadas .m-camada:not(.on) {
+  background: rgba(31, 61, 51, 0.5);
+  color: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.m-camadas .m-camada:not(.on) i {
+  opacity: 0.45;
+}
+
+.m-camadas .m-camada:hover {
+  filter: brightness(1.08);
+}
+
+/* Legenda única no canto de baixo à direita. Recolhe para uma pílula, mas
+   nunca some: cor sem legenda é enfeite. */
+.m-legenda {
+  position: absolute;
+  right: 12px;
+  bottom: 34px;
+  z-index: 3;
+  width: 268px;
+  max-height: calc(100% - 100px);
+  overflow-y: auto;
+  background: rgba(247, 249, 247, 0.97);
+  border: 1px solid #e2e5e1;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+  color: #1f3d33;
+  font: 400 12.5px/1.35 Mulish, sans-serif;
+}
+
+.m-legenda.fechada {
+  width: auto;
+}
+
+.m-legenda .m-legenda-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #1f3d33;
+  font: 700 11px Mulish, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.m-legenda-corpo {
+  padding: 0 12px 10px;
+}
+
+.m-legenda section + section {
+  border-top: 1px solid #e5e7e5;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.m-legenda h4 {
+  margin: 0 0 5px;
+  font: 700 12px Mulish, sans-serif;
+  color: #425048;
+}
+
+.m-legenda .m-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  margin: 4px 0;
+}
+
+.m-legenda .m-item small {
+  display: block;
+  color: #77847c;
+  font-size: 11.5px;
+}
+
+.m-legenda .m-nota {
+  display: block;
+  margin-top: 4px;
+  color: #77847c;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.m-legenda .m-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+}
+
+.m-legenda i {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Amostra de polígono como no simulador aprovado (19/10,
+   legenda-do-mapa-regua.html): contorno de 2 px na cor da camada, sem fundo,
+   direto no papel. Até aqui ficava sobre um quadradinho de satélite escuro.
+   Área cheia leva a cor por dentro no próprio estilo do item. */
+.m-legenda i.area {
+  width: 12px;
+  height: 12px;
+  margin-top: 3px;
+  border: 2px solid;
+  border-radius: 2px;
+  background-color: transparent;
+}
+
+/* cor quase branca (alerta sem achado, contorno branco) some no papel: anel
+   cinza fino por fora, o mesmo recurso do ponto */
+.m-legenda i.area.clara {
+  box-shadow: 0 0 0 1px #b0b4b0;
+}
+
+.m-legenda i.area.tracejada {
+  border-style: dashed;
+}
+
+.m-legenda i.ponto {
+  width: 11px;
+  height: 11px;
+  margin: 3px 0 0 2px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #b0b4b0;
+}
+
+.m-legenda i.linha {
+  width: 16px;
+  height: 0;
+  margin-top: 8px;
+  border-top: 2px dashed #6f7d74;
+}
+
+
+/* ------------------------------------------------- lista de alertas (B) */
+
+.b-app .palco > aside.ml {
+  background: #fbfcfa;
+}
+
+.ml button {
+  font: inherit;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.ml-topo {
+  flex: none;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid #e2e5e1;
+}
+
+.ml-titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ml-titulo h2 {
+  margin: 0;
+  font: 600 22px 'Roboto Slab', Georgia, serif;
+}
+
+.ml-n {
+  color: #77847c;
+  font-size: 12.5px;
+}
+
+.ml .ml-recolher {
+  margin-left: auto;
+  align-self: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid #d3d7d2;
+  background: #fff;
+  color: #274a3f;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ml-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ml-chips button {
+  border: 0;
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #eceeea;
+  color: #1f3d33;
+  white-space: nowrap;
+}
+
+.ml-chips button.on {
+  background: #1f3d33;
+  color: #fff;
+}
+
+.ml-chips .n {
+  opacity: 0.65;
+  margin-left: 5px;
+}
+
+.ml-lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+.ml-lista li + li {
+  border-top: 1px solid #ebedeb;
+}
+
+.ml .ml-it {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #1f3d33;
+  text-align: left;
+}
+
+.ml .ml-it:hover {
+  background: #fbfcfa;
+}
+
+.ml .ml-it.on {
+  background: #eef2ee;
+  box-shadow: inset 3px 0 0 #2e5446;
+}
+
+.ml-it i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.ml-it .txt b {
+  display: block;
+  font-size: 14px;
+}
+
+.ml-it .txt small {
+  display: block;
+  font-size: 12.5px;
+  color: #6b766f;
+  line-height: 1.35;
+}
+
+.ml-it time {
+  font: 500 12px 'Geist Mono', monospace;
+  color: #77847c;
+  padding-top: 2px;
+}
+
+.ml-vazio {
+  padding: 16px;
+  font-size: 13.5px;
+  color: #425048;
+}
+
+.ml-vazio p {
+  margin-top: 6px;
+}
+
+.ml-erro {
+  margin: 8px 16px;
+  color: #7a2a1c;
+  font-size: 13px;
+}
+
+.ml-pe {
+  flex: none;
+  border-top: 1px solid #e2e5e1;
+  padding: 10px 14px 12px;
+  background: #fbfcfa;
+  font-size: 12px;
+  color: #6b766f;
+}
+
+.ml-recorte {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ml-controles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ml .ml-janela {
+  min-height: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #d3d7d2;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f3d33;
+  font: 600 12.5px Mulish, sans-serif;
+}
+
+.ml-ordem {
+  display: inline-flex;
+  background: #eceeea;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.ml .ml-ordem button {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: none;
+  color: #425048;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ml .ml-ordem button.on {
+  background: #fff;
+  color: #1f3d33;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.ml-baixar {
+  position: relative;
+  margin-left: auto;
+}
+
+.ml .ml-baixar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #2e5446;
+  background: #2e5446;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.ml .ml-baixar-btn:disabled {
+  background: #c2ccc6;
+  border-color: #c2ccc6;
+}
+
+.ml-baixar-btn .icone-baixar {
+  width: 14px;
+  height: 14px;
+}
+
+.ml-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: 230px;
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  padding: 6px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.ml-menu-cab {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7c877f;
+  padding: 4px 8px 6px;
+}
+
+.ml .ml-menu button {
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #1f3d33;
+  text-align: left;
+  padding: 7px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ml .ml-menu button:hover {
+  background: #f7f8f6;
+}
+
+.ml-fontes {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.ml-carimbo {
+  display: block;
+  font-weight: 700;
+  color: #425048;
+}
+
+/* Chip de novidade (Relatórios, 08/10): contorno verde-limão, não preenchido,
+   para não competir com o contador de pendências, que é trabalho. */
+.b-nav button .novo {
+  margin-left: auto;
+  border: 1px solid #c6de3a;
+  color: #dcee7a;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 7px;
+  line-height: 17px;
+}
+
+.b-nav button.on .novo {
+  color: #dcee7a;
+}
+
+.b-lado.recolhido .b-nav .novo {
+  display: none;
+}
+
+/* Os créditos da imagem sobem para não ficar debaixo da régua de escala. */
+.b-app .procedencia-imagem {
+  bottom: 34px;
+}
+
+/* ----------------------------------------------- ficha do alerta (B) */
+/* A ficha continua sendo a mesma (Detalhe, App.tsx), com a pele nova:
+   papel, rótulos em caixa alta, título 'Roboto Slab' pela classe. */
+
+/* Um pouco translúcida (pedido de 08/10): a ficha cobre uma faixa grande do
+   mapa, e ver o satélite através dela deixa a tela mais leve sem perder a
+   leitura. O desfoque segura o contraste do texto sobre a imagem; onde o
+   navegador não desfoca, a opacidade mais alta abaixo é que vale. */
+.b-app .palco > .detalhe {
+  background: rgba(247, 249, 247, 0.95);
+  padding: 16px 20px 22px;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .b-app .palco > .detalhe {
+    background: rgba(247, 249, 247, 0.74);
+    backdrop-filter: blur(10px) saturate(1.05);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  }
+
+  .b-app .palco > .detalhe .fatos.imovel {
+    background-color: rgba(236, 238, 236, 0.66);
+  }
+
+  .b-app .palco > .detalhe .achados {
+    background-color: rgba(251, 237, 232, 0.78);
+  }
+}
+
+.b-app .detalhe .detalhe-topo h2 {
+  font: 600 23px/1.2 'Roboto Slab', Georgia, serif;
+  margin: 4px 0 4px;
+}
+
+.b-app .detalhe .detalhe-id {
+  color: #6b766f;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.b-app .detalhe .detalhe-id code {
+  font-size: 12.5px;
+  color: #1f3d33;
+}
+
+.b-app .detalhe .voltar-lista {
+  min-height: 0;
+  border: 0;
+  padding: 2px 0;
+  background: none;
+  color: #6b766f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 13px;
+}
+
+.b-app .detalhe .fechar-tudo {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: #6b766f;
+  font-size: 20px;
+}
+
+.b-app .detalhe .achados {
+  background: #fbede8;
+  border: 1px solid #f0cfc4;
+  border-radius: 10px;
+}
+
+.b-app .detalhe dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c877f;
+}
+
+.b-app .detalhe dd code {
+  font-size: 13px;
+}
+
+.b-app .detalhe .detalhe-topo {
+  display: block;
+}
+
+/* Sem a tarja, o mapa ocupa o main inteiro (a grade antiga reservava a
+   primeira linha para ela). */
+.b-app .palco > main {
+  grid-template-rows: 1fr;
+}
+
+/* Sobre a ficha translúcida o contorno claro do botão some; aqui ele vira
+   link, que é o peso certo para o caminho de exceção da ficha. */
+.b-app .detalhe .feedback-alerta.abrir {
+  min-height: 0;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: #425048;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* --------------------------------------- Relatórios dentro da casca B */
+/* Lista no desenho original do simulador (Flávio, 08/10): centrada, 980px,
+   cabeçalho com uma linha de explicação, criar em verde-limão, ação principal
+   branca com contorno, estado como pílula ao lado do nome. */
+.b-app .rel-wrap.rel-b {
+  max-width: 1100px;
+  width: 100%;
+  /* Alinhado à esquerda, como Início, Ocorrências e Ajustes (Flávio, 03/12):
+     centralizado, era a única tela com o bloco no meio. */
+  margin: 0;
+  padding: 28px 34px 60px;
+}
+
+.rel-b .rel-cab {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.rel-b .rel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rel-b .rel-cab h2 {
+  margin: 0;
+  font: 600 26px 'Roboto Slab', Georgia, serif;
+}
+
+.rel-b .rel-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #77847c;
+}
+
+.rel-b .rel-novo {
+  margin-left: auto;
+  background: #c6de3a;
+  border-color: #c6de3a;
+  color: #13271f;
+}
+
+.rel-b .rel-novo:hover {
+  background: #b5cc2e;
+  border-color: #b5cc2e;
+}
+
+.rel-b .rel-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  border-radius: 12px;
+}
+
+.rel-b .rel-corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.rel-b .rel-l1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rel-b .rel-l1 .nm {
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+.rel-b .rel-est {
+  border-radius: 99px;
+  padding: 1px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.rel-b .rel-est.rascunho {
+  background: #e3e9f2;
+  color: #2b4670;
+}
+
+.rel-b .rel-est.exportado {
+  background: #eaecea;
+  color: #5a665e;
+}
+
+.rel-b .meta {
+  font-size: 12.5px;
+  color: #77847c;
+  margin-top: 2px;
+}
+
+.rel-b .rel-ocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.rel-b .rel-ocz {
+  background: #eef0ee;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 12px;
+  color: #4d5a52;
+}
+
+.rel-b .rel-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.rel-b .rel-links .rel-link {
+  padding: 0;
+  font-size: 12.5px;
+}
+
+.rel-b .rel-abrir {
+  flex: none;
+}
+
+.rel-b .rel-vazio {
+  margin: 0;
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px dashed #d3d7d2;
+  border-radius: 14px;
+  color: #425048;
+  font-size: 14.5px;
+}

@@ -1,0 +1,312 @@
+/* Tela de entrada (Login.tsx). Escopada em .login: o estilos.css global
+   sobrescreve button, label e input, e aqui tudo é revertido no próprio bloco.
+   Cores (B3, 02/12/2026): o verde #1f3d33 do kit e o degradê da capa da
+   apresentação; o botão e a aba ativa no verde-limão de colete #c6de3a, com
+   tinta #13271f (10,4:1). O erro segue no tom claro de tijolo sobre o verde. */
+
+.login {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #1f3d33;
+  color: #fff;
+  font-family: 'Mulish', system-ui, sans-serif;
+}
+
+.login-mapa {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.login-veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1f3d33 0%, #1f3d33 34%, rgba(31, 61, 51, 0.82) 50%, rgba(31, 61, 51, 0.25) 78%, rgba(31, 61, 51, 0.1) 100%);
+}
+
+.login-bloco {
+  position: relative;
+  z-index: 1;
+  width: min(420px, calc(100vw - 48px));
+  margin-left: clamp(24px, 8.9vw, 128px);
+  min-height: calc(100vh - 84px);
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Assinatura: nome do kit em SVG + barra + descritor, nas proporções medidas
+   na assinatura do kit (paleta do Imazon), tomando B = altura do corpo do nome
+   sem o pingo: a barra começa 0,25B acima do corpo e termina 0,13B acima da
+   base; o descritor ocupa 0,75B a partir do topo do corpo; folgas de 0,5B. */
+.login-assinatura {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 44px;
+  line-height: 1;
+}
+.login-assinatura img {
+  height: 80px;
+  width: auto;
+  display: block;
+}
+.login-assinatura .barra {
+  flex: none;
+  width: 1.5px;
+  height: 62px;
+  margin: 8px 26px 0 27px;
+  background: #edefed;
+  opacity: 0.45;
+}
+.login-assinatura .desc {
+  font: 500 19px/1.45 'Quicksand', 'Mulish', sans-serif;
+  color: #c9d6ce;
+  white-space: nowrap;
+  margin-top: 16px;
+}
+
+.login-abas {
+  display: flex;
+  gap: 28px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.login .login-abas button {
+  all: unset;
+  cursor: pointer;
+  padding: 0 0 12px;
+  margin-bottom: -1px;
+  font: 700 16px 'Mulish', sans-serif;
+  color: #9db1a6;
+  border-bottom: 3px solid transparent;
+}
+.login .login-abas button[aria-selected='true'] {
+  color: #fff;
+  border-bottom-color: #c6de3a;
+}
+
+.login form {
+  display: block;
+  background: none;
+  padding: 0;
+  width: auto;
+}
+
+.login label {
+  display: block;
+  margin: 0 0 14px;
+  font: 600 14px 'Mulish', sans-serif;
+  color: #c9d6ce;
+}
+.login label > span:first-child {
+  display: block;
+  margin: 0 0 7px;
+}
+
+.login input,
+.login textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  font: 400 16px 'Mulish', sans-serif;
+  color: #fff;
+  padding: 0 16px;
+}
+.login textarea {
+  padding: 12px 16px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.login input:focus,
+.login textarea:focus {
+  outline: none;
+  border-color: #dcee7a;
+}
+.login :where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #dcee7a;
+  outline-offset: 2px;
+}
+
+.login-senha {
+  position: relative;
+  display: block;
+}
+.login .login-senha input {
+  padding-right: 52px;
+}
+.login .login-olho {
+  all: unset;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #c9d6ce;
+  cursor: pointer;
+}
+.login .login-olho:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.login .login-principal {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #c6de3a;
+  color: #13271f;
+  font: 700 19px 'Mulish', sans-serif;
+  cursor: pointer;
+}
+.login .login-principal:hover {
+  background: #b5cc2e;
+}
+.login .login-principal:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.login-pedir .login-principal {
+  margin-top: 8px;
+}
+
+.login .aceite {
+  margin: 14px 0 0;
+  font: 400 13px/1.5 'Mulish', sans-serif;
+  color: #9db1a6;
+  text-align: center;
+}
+.login .aceite a {
+  color: #edefed;
+}
+.login .nw {
+  white-space: nowrap;
+}
+
+.login-intro {
+  margin: 0 0 16px;
+  font: 400 15px/1.5 'Mulish', sans-serif;
+  color: #c9d6ce;
+}
+.login-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.login-ok {
+  margin: 4px 0 0;
+  font: 600 16px/1.5 'Mulish', sans-serif;
+  color: #cde6bf;
+}
+
+/* Erro (versão A, 13/11/2026): uma linha só, embaixo da senha, sem caixa; os
+   campos em questão ganham a borda laranja-clara. */
+.login input.com-erro {
+  border-color: #e9a27f;
+}
+.login-erro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 0; /* fica a 10px do campo: o label da senha tem 14px embaixo */
+  font: 600 15px 'Mulish', sans-serif;
+  color: #f2c4ae;
+}
+.login-erro svg {
+  flex: none;
+  color: #e9a27f;
+}
+
+.login-aviso {
+  position: absolute;
+  z-index: 1;
+  left: clamp(24px, 8.9vw, 128px);
+  bottom: 40px;
+  margin: 0;
+  font: 400 13px/1.5 'Mulish', sans-serif;
+  color: #9db1a6;
+}
+
+/* Tela estreita: o mapa fica atrás de tudo, com o véu de cima para baixo. */
+@media (max-width: 760px) {
+  .login-mapa {
+    width: 100%;
+    height: 46vh;
+  }
+  .login-veu {
+    background: linear-gradient(180deg, rgba(31, 61, 51, 0.55) 0%, rgba(31, 61, 51, 0.75) 30vh, #1f3d33 46vh);
+  }
+  .login-bloco {
+    margin: 0 auto;
+    width: calc(100vw - 48px);
+    min-height: auto;
+    padding: 12vh 0 96px;
+  }
+  .login-assinatura img {
+    height: 56px;
+  }
+  .login-assinatura .barra {
+    height: 43px;
+    margin: 6px 18px 0 19px;
+  }
+  .login-assinatura .desc {
+    font-size: 13.2px;
+    margin-top: 11px;
+  }
+  .login-dupla {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .login-aviso {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: 0 24px 28px;
+  }
+}
+
+/* "Esqueci minha senha" e "Sair": link de texto. O estilos.css pinta todo
+   button de verde; aqui volta a ser texto. */
+.login .login-esqueci {
+  all: unset;
+  display: block;
+  margin: 14px auto 0;
+  font: 600 14px/1.4 'Mulish', sans-serif;
+  color: #edefed;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.login .login-esqueci:hover {
+  color: #fff;
+}
+.login-dica {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  font: 400 14px/1.5 'Mulish', sans-serif;
+  color: #dbe6de;
+}
+
+/* Primeiro acesso com senha provisória. */
+.login-criar h2 {
+  margin: 0 0 8px;
+  font: 600 24px/1.25 'Roboto Slab', Georgia, serif;
+  color: #edefed;
+}

@@ -1,0 +1,69 @@
+{
+  "expo": {
+    "name": "Iara",
+    "slug": "iara",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.exemplo.iara",
+      "buildNumber": "19",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "org.exemplo.iara",
+      "versionCode": 8,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#223C2F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@maplibre/maplibre-react-native",
+      "expo-secure-store",
+      "expo-sqlite",
+      "expo-font",
+      "expo-asset",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "A Iara usa a câmera para registrar fotos georreferenciadas das constatações em campo."
+        }
+      ],
+      "./plugins/assinatura-release",
+      "./plugins/build-enxuto",
+      "./plugins/manifesto-enxuto",
+      "./plugins/scene-delegate",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "A Iara usa sua localização para georreferenciar fotos e constatações durante a fiscalização."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "A Iara usa o microfone para gravar áudio da ocorrência em campo."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "A Iara acessa suas fotos para você escolher a foto do agente.",
+          "cameraPermission": "A Iara usa a câmera para registrar evidências e a foto do agente."
+        }
+      ]
+    ]
+  }
+}

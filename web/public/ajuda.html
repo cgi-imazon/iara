@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como usar a Iara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens da B3, "Colete de campo" (web/src/estilos.css). */
+  :root { --fundo:#F7F8F6; --papel:#ffffff; --tinta:#1F3D33; --verde:#2E5446; --suave:#4F5F58; --regua:#DDE2DC; --embutida:#EEF1ED; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--tinta); font:16px/1.6 Mulish, system-ui, sans-serif; }
+  header { background:var(--tinta); color:#fff; padding:28px 20px; }
+  .faixa { max-width:780px; margin:0 auto; }
+  header h1 { margin:0; font:600 1.6rem/1.3 'Roboto Slab', Georgia, serif; }
+  header p { margin:6px 0 0; color:#CDE6BF; }
+  main { max-width:780px; margin:0 auto; padding:28px 20px 64px; background:var(--papel); border-left:1px solid var(--regua); border-right:1px solid var(--regua); }
+  .atualizacao { color:var(--suave); font-size:.9rem; margin:0 0 20px; }
+  nav.indice { background:var(--embutida); border-radius:8px; padding:12px 16px; margin-bottom:8px; }
+  nav.indice ol { margin:4px 0 0; padding-left:20px; }
+  h2 { font:600 1.3rem/1.3 'Roboto Slab', Georgia, serif; margin:40px 0 8px; padding-top:12px; border-top:1px solid var(--regua); }
+  h3 { font-size:1.02rem; margin:24px 0 6px; }
+  a { color:var(--verde); }
+  table { border-collapse:collapse; width:100%; margin:10px 0; font-size:.95rem; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--regua); vertical-align:top; }
+  th { background:var(--embutida); }
+  .rotulo { font-weight:700; white-space:nowrap; }
+  footer { max-width:780px; margin:0 auto; padding:16px 20px 40px; color:var(--suave); font-size:.9rem; }
+  @media print { header { background:none; color:var(--tinta); padding:0 0 12px; } header p { color:var(--suave); } main { border:0; padding:0; } h2 { break-after:avoid; } }
+  .modelo { background: #fff4d6; border: 1px solid #e0c46c; padding: 12px 16px; margin: 0 0 24px; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="faixa">
+    <h1>Como usar a Iara</h1>
+    <p>Guia do aplicativo, para quem vai a campo, e do site, para a coordenação da secretaria.</p>
+  </div>
+</header>
+<main>
+  <div class="modelo"><strong>Modelo.</strong> Troque todo texto entre colchetes pelos dados de quem opera esta instalação e apague este aviso antes de publicar.</div>
+  <p class="atualizacao">Última atualização: [DATA]</p>
+
+  <nav class="indice" aria-label="Neste guia">
+    <strong>Neste guia</strong>
+    <ol>
+      <li><a href="#acesso">Acesso e senha</a></li>
+      <li><a href="#campo">No campo: o aplicativo</a></li>
+      <li><a href="#envio">Sem internet e fila de envio</a></li>
+      <li><a href="#mapa">O mapa do aplicativo</a></li>
+      <li><a href="#escritorio">No escritório: o site</a></li>
+      <li><a href="#relatorios">Relatórios</a></li>
+      <li><a href="#equipe">Equipe (coordenação)</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="acesso">1. Acesso e senha</h2>
+  <p>A Iara é de uso restrito: quem cria as contas é a coordenação da secretaria. O aplicativo está na loja do
+  celular e o site em <a href="[ENDEREÇO DO SITE]">[ENDEREÇO DO SITE]</a>. A mesma conta vale nos dois.</p>
+  <h3>Primeira entrada</h3>
+  <p>A coordenação entrega a você o e-mail da conta e uma <strong>senha provisória</strong>, que vale por 24 horas.
+  Entre com ela no aplicativo ou no site: a tela seguinte pede que você crie a sua senha, com pelo menos
+  8 caracteres, letra maiúscula, letra minúscula e número. A partir daí, só a sua senha vale.</p>
+  <h3>Esqueci a senha</h3>
+  <p>Peça uma senha nova à coordenação da sua secretaria. Ela gera na hora, pelo site ou pelo aplicativo, e você
+  repete o passo da primeira entrada.</p>
+  <h3>Trocar a senha</h3>
+  <p>No aplicativo: menu, <strong>Ajustes</strong>, <strong>Mudar senha</strong>. No site: <strong>Ajustes</strong>,
+  <strong>Mudar senha</strong>, que pede a senha atual antes. Trocar a senha encerra as outras sessões abertas.</p>
+  <h3>Ainda não tenho conta</h3>
+  <p>Na tela de entrada, a aba <strong>Solicitar acesso</strong> envia o pedido à equipe da Iara, que confirma
+  com a secretaria.</p>
+
+  <h2 id="campo">2. No campo: o aplicativo</h2>
+  <h3>Registrar uma ocorrência</h3>
+  <p>A ocorrência é o fato apurado num lugar: tudo o que você registra ali fica junto. O botão
+  <strong>Registrar</strong>, no meio da barra de baixo, abre uma ocorrência nova. Escolha a
+  <strong>categoria</strong> no topo (desmatamento, queimada, exploração madeireira, mineração, ocupação
+  irregular ou outro; em "Outro" você escreve o nome, que vira opção nas próximas).</p>
+  <p>Depois, o botão no pé da tela abre o que dá para registrar:</p>
+  <table>
+    <tr><th>Registro</th><th>O que guarda</th></tr>
+    <tr><td class="rotulo">Foto</td><td>Fotografia com coordenada, data, hora e um código de integridade calculado na captura. Você pode descrever a foto depois.</td></tr>
+    <tr><td class="rotulo">Documento que eu lavrei</td><td>As páginas do auto, termo ou notificação, fotografadas. Escolha o tipo e o número; o tipo pode ser trocado depois.</td></tr>
+    <tr><td class="rotulo">Nota escrita</td><td>Texto livre.</td></tr>
+    <tr><td class="rotulo">Áudio</td><td>Gravação de voz, por exemplo um relato ditado.</td></tr>
+    <tr><td class="rotulo">Ponto</td><td>A posição do GPS naquele momento.</td></tr>
+    <tr><td class="rotulo">Área estimada</td><td>A área atingida, em hectares.</td></tr>
+    <tr><td class="rotulo">Registro CAR</td><td>O número do imóvel no Cadastro Ambiental Rural.</td></tr>
+  </table>
+  <p>Cada registro aparece na <strong>linha do tempo</strong> da ocorrência, na hora em que foi feito. Embaixo, a
+  <strong>ficha</strong> reúne o que foi registrado e mostra "não registrado" onde falta; ela não impede nada de
+  ser enviado. Tudo fica salvo no celular na hora, sem botão de salvar. Ocorrência que você abriu e deixou sem
+  nenhum registro é descartada sozinha.</p>
+  <h3>Foto importada da galeria</h3>
+  <p>Também é possível trazer fotos da galeria. A Iara guarda de onde veio a coordenação: da câmera, dos dados da
+  própria foto ou da posição do celular no momento em que foi importada.</p>
+  <h3>Colega trabalhando no mesmo lugar</h3>
+  <p>Se um colega abriu uma ocorrência a até 300 metros, nas últimas 12 horas, o aplicativo avisa e oferece
+  registrar nela, em vez de abrir outra. A ocorrência continua com o nome de quem a abriu.</p>
+  <h3>Compartilhar</h3>
+  <p>O botão de compartilhar, no topo da ocorrência, manda um resumo em texto ou um pacote com os arquivos para
+  qualquer aplicativo do celular (WhatsApp, e-mail). As fotos compartilhadas saem com coordenada e hora
+  carimbadas na imagem, e o carimbo pode ser arrastado, girado e aumentado com os dedos. O original guardado na
+  Iara não é alterado.</p>
+  <h3>Arquivar e apagar</h3>
+  <p>No menu da ocorrência (os três pontos): <strong>arquivar</strong> tira da lista de trabalho sem apagar nada,
+  e pode ser desfeito; <strong>apagar</strong> apaga no celular e, quando houver internet, no servidor. Toda
+  exclusão fica registrada na auditoria.</p>
+  <h3>Celular compartilhado</h3>
+  <p>Cada pessoa vê no aplicativo só o que ela mesma registrou. Ao sair da conta com registros ainda não enviados,
+  o aplicativo avisa: eles ficam guardados no celular e sobem quando a mesma pessoa entrar de novo.</p>
+
+  <h2 id="envio">3. Sem internet e fila de envio</h2>
+  <p>O aplicativo funciona sem internet. O que você registra fica no celular e sobe sozinho quando houver sinal,
+  sem você precisar fazer nada. Cada cartão mostra onde o registro está:</p>
+  <table>
+    <tr><th>O cartão diz</th><th>Quer dizer</th></tr>
+    <tr><td class="rotulo">No Aparelho</td><td>Guardado no celular, esperando internet.</td></tr>
+    <tr><td class="rotulo">Enviando...</td><td>Subindo agora.</td></tr>
+    <tr><td class="rotulo">No Servidor</td><td>Já está no servidor e aparece no site da secretaria.</td></tr>
+    <tr><td class="rotulo">Falhou</td><td>Não subiu, com o motivo. Toque para tentar de novo.</td></tr>
+  </table>
+  <p>A <strong>Fila de envio</strong>, no menu, mostra tudo o que falta subir. Se ela pedir para entrar de novo,
+  é porque a sessão venceu: entre com a sua senha e a fila continua de onde parou.</p>
+  <p>O primeiro acesso, a criação de senha e a troca de senha precisam de internet.</p>
+
+  <h2 id="mapa">4. O mapa do aplicativo</h2>
+  <p>Na aba <strong>Mapa</strong>, o aplicativo baixa os dados do seu município: alertas de desmatamento dos últimos
+  meses, embargos, imóveis do CAR e o limite municipal. Depois de baixados, eles funcionam sem internet. Em
+  <strong>Ajustes</strong> você atualiza esses dados e pode baixar a imagem de satélite das áreas de alerta, para
+  ter o fundo do mapa também sem sinal (o aplicativo mostra o tamanho antes).</p>
+  <ul>
+    <li>Os chips no topo ligam e desligam <strong>Imóveis</strong>, <strong>Alertas</strong> e <strong>Embargos</strong>; a legenda explica cada cor.</li>
+    <li>De longe, os alertas aparecem agrupados com o número; aproxime para ver o polígono.</li>
+    <li>Toque num alerta para ver data, área, classe, imóvel do CAR e embargos ligados. Dali, <strong>registrar</strong> abre uma ocorrência já ligada a esse alerta.</li>
+    <li>O botão de localização mostra onde você está. O GPS só é ligado quando você toca nele, para poupar bateria.</li>
+    <li>A imagem de satélite é um mosaico de 2020 (Sentinel-2): ela não mostra o desmatamento recente que o alerta aponta.</li>
+  </ul>
+
+  <h2 id="escritorio">5. No escritório: o site</h2>
+  <p>Em <a href="[ENDEREÇO DO SITE]">[ENDEREÇO DO SITE]</a>, com a mesma conta do aplicativo. Cada secretaria vê somente
+  os próprios dados. O menu fica à esquerda:</p>
+  <table>
+    <tr><th>Menu</th><th>Para quê</th></tr>
+    <tr><td class="rotulo">Início</td><td>Resumo dos alertas do município e do trabalho de campo recente.</td></tr>
+    <tr><td class="rotulo">Mapa</td><td>Alertas, embargos, imóveis do CAR, risco previsto (PrevisIA) e as ocorrências registradas, com lista ao lado. Os polígonos podem ser baixados em GeoJSON, KML ou shapefile.</td></tr>
+    <tr><td class="rotulo">Ocorrências</td><td>Tudo o que a equipe registrou, com filtros por período, fiscal e tipo. A ficha mostra a linha do tempo, as fotos, os áudios e os documentos. Ocorrências do mesmo fato podem ser juntadas numa só.</td></tr>
+    <tr><td class="rotulo">Relatórios</td><td>Monta o relatório no papel da secretaria a partir das ocorrências (ver abaixo).</td></tr>
+    <tr><td class="rotulo">Equipe</td><td>Quem tem acesso à secretaria. A coordenação gerencia as contas (ver abaixo).</td></tr>
+    <tr><td class="rotulo">Ajustes</td><td>Mudar senha e o <strong>Tour pelo site</strong>, que apresenta cada parte.</td></tr>
+  </table>
+
+  <h2 id="relatorios">6. Relatórios</h2>
+  <ol>
+    <li>Em <strong>Relatórios</strong>, toque em <strong>Novo relatório</strong> e marque as ocorrências de campo.</li>
+    <li>Toque em <strong>Processar</strong>. A Iara transcreve os áudios, lê os papéis fotografados e preenche o modelo da sua secretaria. Antes, a tela avisa que esse processamento usa serviços de inteligência artificial fora do país; siga só se estiver de acordo.</li>
+    <li>Revise no próprio papel, à direita. Os trechos sugeridos pela inteligência artificial vêm marcados e citam o registro de onde saíram: leia, corrija e aprove. Os campos que dependem do escritório ficam destacados para completar.</li>
+    <li>Exporte em <strong>.docx</strong>, que abre em qualquer editor de texto, para conferir, assinar e protocolar.</li>
+  </ol>
+  <p>O texto sugerido é apoio à redação. A responsabilidade pelo relatório é de quem o revisa e assina.</p>
+
+  <h2 id="equipe">7. Equipe (coordenação)</h2>
+  <p>Quem tem papel de coordenação vê <strong>Gerenciar equipe</strong> no menu do site e do aplicativo:</p>
+  <ul>
+    <li><strong>Criar acesso:</strong> nome, e-mail e papel (fiscal ou coordenação). A Iara gera uma senha provisória de 24 horas, que você copia e entrega à pessoa por um canal direto.</li>
+    <li><strong>Senha nova:</strong> para quem esqueceu a senha. Também é provisória.</li>
+    <li><strong>Desativar:</strong> o acesso termina na hora, no site e no aplicativo. Os registros da pessoa continuam. <strong>Reativar</strong> devolve o acesso.</li>
+    <li><strong>Remover:</strong> só aparece para conta que nunca registrou nada.</li>
+  </ul>
+  <p>A lista mostra o e-mail de cada pessoa e quando ela usou o aplicativo pela última vez.</p>
+
+  <h2 id="duvidas">8. Dúvidas</h2>
+  <p>Escreva para <a href="mailto:[E-MAIL DE CONTATO]">[E-MAIL DE CONTATO]</a>. Leia também a
+  <a href="/privacidade.html">Política de privacidade</a> e os <a href="/termos.html">Termos de uso</a>.</p>
+</main>
+<footer>[NOME DO ÓRGÃO]. <a href="/" style="color:inherit">Voltar à Iara</a></footer>
+</body>
+</html>

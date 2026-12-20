@@ -1,0 +1,84 @@
+/* O papel do modelo fixo na tela. Tudo escopado em .mf-*: o estilos.css do
+   app pinta todo button e posiciona todo aside, e aqui nada disso pode
+   vazar para dentro do papel. Medidas em pt, como no Word. */
+
+.mf-raiz { position: relative; }
+.mf-medidor {
+  position: absolute; left: -100000px; top: 0; visibility: hidden; pointer-events: none;
+}
+.mf-medidor > div { display: flow-root; }
+.mf-paginas { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.mf-pagina {
+  position: relative; overflow: hidden; background: #fff; color: #000; flex: none;
+  box-shadow: 0 1px 3px rgba(35, 60, 49, 0.18), 0 6px 18px rgba(35, 60, 49, 0.10);
+  font-kerning: normal; font-variant-ligatures: none; text-rendering: geometricPrecision;
+}
+.mf-pagina * { box-sizing: border-box; }
+.mf-corpo, .mf-cabecalho, .mf-rodape { position: absolute; z-index: 1; }
+.mf-rodape { display: flex; flex-direction: column; justify-content: flex-end; }
+.mf-flutuante { position: absolute; display: block; z-index: 2; }
+.mf-flutuante.mf-atras { z-index: 0; }
+.mf-moldura { position: absolute; pointer-events: none; z-index: 3; }
+
+.mf-p { white-space: pre-wrap; overflow-wrap: break-word; margin-top: 0; margin-bottom: 0; }
+.mf-p span { line-height: inherit; }
+.mf-num { display: inline-block; text-indent: 0; white-space: pre; }
+.mf-tab { display: inline-block; text-indent: 0; height: 1em; vertical-align: baseline; }
+/* Pontilhado de tabulação: traço de 1 px a cada 3 pt. O círculo de 0,6 px
+   sumia em metade das linhas do índice, conforme o arredondamento da linha. */
+.mf-tab.mf-pontos {
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px);
+  background-size: 3pt 1px; background-repeat: repeat-x; background-position: 0 calc(100% - 0.12em);
+}
+
+.mf-tabela { border-collapse: collapse; table-layout: fixed; border-spacing: 0; }
+.mf-tabela td { vertical-align: top; overflow: hidden; }
+.mf-exata { overflow: hidden; }
+
+.mf-lacuna {
+  background: #fff27a; outline: 1px dashed #9a7b1f; outline-offset: -1px; cursor: pointer; border-radius: 1px;
+}
+.mf-lacuna:hover, .mf-lacuna:focus-visible { background: #ffe14d; outline-style: solid; }
+.mf-caixa-lacuna {
+  display: flex; align-items: center; justify-content: center; margin-left: auto; margin-right: auto;
+  border: 0.75pt dashed #9a7b1f; background: repeating-linear-gradient(135deg, #fffbe0 0 8px, #fff7c8 8px 16px); cursor: pointer;
+}
+/* Visão de origem (prévia): de onde veio cada dado. Só fundo, outline e
+   sombra interna, que não ocupam lugar: a paginação é a mesma com e sem ela.
+   As cores repetem a legenda da barra da prévia (`Previa.tsx`). */
+.mf-com-origem .mf-slot[data-origem='aplicativo'] { background: #e2edfb; box-shadow: inset 0 -1px #2f6db5; }
+.mf-com-origem .mf-slot[data-origem='ia'] { background: #efe6fa; box-shadow: inset 0 -1px #8b68c4; }
+.mf-com-origem .mf-slot[data-origem='padrao'] { outline: 1px dashed #8f8a80; outline-offset: -1px; }
+.mf-com-origem .mf-slot[data-origem='manual'] { background: #e1f2dd; box-shadow: inset 0 -1px #4e8d48; }
+.mf-com-origem .mf-slot[data-origem='escritorio'] { background: #fff6cf; box-shadow: inset 0 -1px #9a7b1f; }
+/* Lacuna do que o app ou a IA trariam: tracejada e com o texto na cor de
+   quem traria. A do escritório fica amarela. Etiqueta "do app" por cima foi
+   tentada e reprovada: nas células do quadro não há folga, ela cobria o
+   rótulo e a célula a cortava. Quem diz de onde é a cor, a legenda e o title. */
+.mf-com-origem .mf-lacuna[data-tipo='campo_app'], .mf-com-origem .mf-lacuna[data-tipo='fotos'] {
+  background: #e6effb; outline: 1px dashed #2f6db5; color: #1d4f8c;
+}
+.mf-com-origem .mf-lacuna[data-tipo='prosa'] { background: #f1e9fb; outline: 1px dashed #8b68c4; color: #5b3a8e; }
+.mf-com-origem .mf-lacuna[data-tipo='campo_app']:hover, .mf-com-origem .mf-lacuna[data-tipo='fotos']:hover { background: #d6e5f8; }
+.mf-com-origem .mf-lacuna[data-tipo='prosa']:hover { background: #e8dcf8; }
+.mf-com-origem .mf-caixa-lacuna[data-tipo='fotos'] { border-color: #2f6db5; background: repeating-linear-gradient(135deg, #f2f7fd 0 8px, #e6eef9 8px 16px); }
+.mf-com-origem .mf-img[data-origem='aplicativo'] { outline: 2px solid #2f6db5; outline-offset: -2px; }
+.mf-com-origem .mf-img[data-origem='escritorio'] { outline: 2px solid #9a7b1f; outline-offset: -2px; }
+/* Texto da IA na Bancada: lilás sempre, com ou sem a visão de origem. Sem
+   conferir, contorno tracejado e fundo mais forte; conferido, só o fundo
+   claro (Flávio, 14/10: todo texto gerado por IA fica claro na aplicação). */
+.mf-marca-ia .mf-slot[data-origem='ia'] { background: #efe6fa; box-shadow: inset 0 -1px #8b68c4; cursor: pointer; }
+.mf-marca-ia .mf-slot[data-origem='ia'][data-conferido='false'] { background: #e4d4f7; outline: 1px dashed #7a52b8; outline-offset: -1px; }
+.mf-marca-ia .mf-slot[data-origem='ia'][data-conferido='true'] { background: #f4eefb; box-shadow: inset 0 -1px #b9a3dd; }
+.mf-raiz .mf-slot[data-slot] { cursor: pointer; }
+
+.mf-fotos-grade { display: grid; }
+.mf-img { display: block; }
+.mf-forma { position: absolute; display: flex; flex-direction: column; z-index: 2; }
+.mf-forma.mf-atras { z-index: 0; }
+
+/* Texto fixo do papel: editável com um clique (15/10). Só um realce leve ao
+   passar o mouse; editado, ganha a cor de "escrito na revisão" na visão de origem. */
+.mf-fixo { cursor: text; border-radius: 2px; }
+.mf-fixo:hover { background: rgba(62, 102, 89, .1); }
+.mf-com-origem .mf-fixo[data-origem='manual'] { background: #e1f2dd; box-shadow: inset 0 -1px #4e8d48; }

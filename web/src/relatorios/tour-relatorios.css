@@ -1,0 +1,169 @@
+/* O tour da aba Relatórios (TourRelatorios.tsx).
+ *
+ * Mesmo visual do tour de primeiro acesso do site (casca/tour.css): véu
+ * verde-escuro, moldura âmbar no alvo, balão branco, botões da Bancada. É uma
+ * cópia de propósito, com prefixo próprio (trl-): as classes de lá são
+ * contrato da casca e podem mudar sem avisar esta aba. Mudou o desenho de
+ * lá? Mudar aqui junto.
+ *
+ * ⚠ O estilos.css do app pinta todo `button` de verde sólido com altura
+ * mínima de toque. O tour mora num portal no <body>, fora do .rel-wrap e da
+ * .rel-bancada que já desfazem isso: cada botão é desfeito aqui, sob .trl-raiz.
+ *
+ * O z-index fica acima de tudo que o site empilha: barra lateral (6 e 7),
+ * mapa (até 10), barra da Bancada (30), "Processando" (40), modais dos
+ * Relatórios (100) e o recado da Bancada (120).
+ */
+
+.trl-raiz {
+  --trl-verde: #2e5446;
+  --trl-verde2: #335549;
+  --trl-tinta: #1f3d33;
+  --trl-terra: #3b5b8c;
+  --trl-suave: #425048;
+  --trl-ambar: #c6de3a; /* verde-limão do colete (B3) */
+  --trl-veu: rgba(30, 43, 37, 0.55);
+  font-family: 'Mulish', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--trl-tinta);
+  line-height: 1.5;
+}
+
+.trl-raiz button {
+  font: inherit;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------- botões */
+
+.trl-raiz .trl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #cfd8d2;
+  background: #fff;
+  color: var(--trl-verde);
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.trl-raiz .trl-btn:hover { border-color: var(--trl-verde); }
+.trl-raiz .trl-btn.trl-pri { background: var(--trl-verde); border-color: var(--trl-verde); color: #fff; }
+.trl-raiz .trl-btn.trl-pri:hover { background: var(--trl-verde2); }
+.trl-raiz .trl-btn.trl-peq { padding: 5px 11px; font-size: 12.5px; }
+.trl-raiz .trl-btn:focus-visible, .trl-raiz .trl-pular:focus-visible { outline: 2px solid var(--trl-terra); outline-offset: 2px; }
+.trl-raiz .trl-pular { color: var(--trl-suave); text-decoration: underline; font-size: 12.5px; margin-right: auto; }
+
+.trl-bts { display: flex; align-items: center; gap: 8px; }
+
+/* ---------------------------------------------------------- convite e fim */
+
+.trl-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(30, 43, 37, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+  animation: trl-surge 0.2s ease;
+}
+/* Durante o "Processando" a Bancada aparece por baixo, como na de verdade. */
+.trl-fundo.trl-claro { background: rgba(236, 238, 236, 0.82); }
+
+.trl-convite {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(20, 35, 28, 0.35);
+  width: min(400px, 100%);
+  padding: 22px 24px 18px;
+}
+.trl-convite h3 { font: 600 21px/1.25 'Roboto Slab', Georgia, serif; color: var(--trl-tinta); margin: 6px 0 6px; }
+.trl-convite p { margin: 0 0 16px; color: var(--trl-suave); font-size: 13.5px; }
+.trl-convite .trl-bts { justify-content: flex-end; flex-wrap: wrap; }
+.trl-raiz .trl-obs { font-size: 12px; color: #6f7c74; margin: 12px 0 0; }
+.trl-selo {
+  display: inline-block;
+  background: #c6de3a; /* "NOVO" em limão, como na barra lateral (B3) */
+  color: #13271f;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1px 9px;
+}
+
+.trl-proc {
+  background: #fff;
+  border: 1px solid #d3d7d2;
+  border-radius: 14px;
+  padding: 18px 22px;
+  width: min(440px, 100%);
+  box-shadow: 0 10px 30px rgba(31, 61, 51, 0.12);
+}
+.trl-proc h3 { margin: 0; font: 600 20px 'Roboto Slab', Georgia, serif; }
+.trl-proc .trl-obs { margin: 2px 0 6px; }
+
+/* ---------------------------------------------------------- destaque */
+
+/* Véu e moldura num SVG só: cada alvo é um furo na máscara. O tour do site
+   usa um buraco só; aqui um passo aponta "salvo às", "Salvar" e "Exportar
+   .docx", que ficam em colunas diferentes, e um buraco só escureceria nada. */
+/* A camada em si não segura clique: quem segura é o bloqueio (a tela toda,
+   ou a tela menos os furos no passo que pede clique) e o balão. */
+.trl-spot { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.trl-spot .trl-bloq, .trl-spot .trl-pop { pointer-events: auto; }
+.trl-veu { position: fixed; inset: 0; pointer-events: none; }
+.trl-escuro { fill: var(--trl-veu); }
+.trl-moldura { fill: none; stroke: var(--trl-ambar); stroke-width: 2; }
+.trl-bloq { position: fixed; inset: 0; }
+.trl-bloqueio { fill: transparent; pointer-events: visibleFill; }
+
+.trl-pop {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  width: min(320px, calc(100vw - 24px));
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(20, 35, 28, 0.35);
+  padding: 16px 18px 14px;
+}
+.trl-seta { position: absolute; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+.trl-pop .trl-passo { font: 500 11px 'Geist Mono', ui-monospace, Menlo, monospace; color: var(--trl-suave); }
+.trl-pop h4 { font: 600 18px/1.25 'Roboto Slab', Georgia, serif; color: var(--trl-tinta); margin: 3px 0 5px; }
+.trl-pop p { margin: 0 0 12px; font-size: 13px; color: var(--trl-suave); }
+.trl-bolinhas { display: flex; gap: 4px; margin: 0 0 10px; }
+.trl-bolinhas i { width: 18px; height: 4px; border-radius: 2px; background: #dbdddb; }
+.trl-bolinhas i.on { background: var(--trl-terra); }
+
+@keyframes trl-surge { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .trl-fundo { animation: none; } }
+
+/* ---------------------------------------------------------- o "?" da lista */
+
+/* Ao lado do título "Relatórios": reabre o tour. Escopado em .rel-wrap como
+   o resto da lista, que já desfaz o botão verde do estilos.css. */
+.rel-wrap .rel-rever {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid #7c877f;
+  background: #fff;
+  color: #4d5a52;
+  border-radius: 99px;
+  padding: 2px 10px 2px 3px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rel-wrap .rel-rever:hover { border-color: #2e5446; color: #2e5446; }
+.rel-rever i { font: 700 12px/1 'Roboto Slab', Georgia, serif; width: 18px; height: 18px; border-radius: 50%; background: #eceeea; display: grid; place-items: center; }

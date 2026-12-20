@@ -1,0 +1,425 @@
+/* Visor de fotos da ficha de ocorrência (VisorFoto.tsx). Fundo escuro no tom
+ * da tinta, foto inteira no meio (sem cortar: é prova, e o que o fiscal
+ * enquadrou vai todo para a tela) e a legenda numa faixa de papel embaixo.
+ *
+ * Mora fora do ocorrencias.css porque o visor vai num portal no <body> e não
+ * herda o .oc-b: tudo o que ele precisa, inclusive desfazer o `button` verde
+ * sólido do estilos.css, está aqui, sob .visor-foto.
+ *
+ * z-index 150: acima da barra lateral (6 a 7) e do mapa (~10), abaixo dos
+ * tours (200), que continuam sendo a camada de cima da aplicação.
+ */
+
+.visor-foto {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'topo topo topo'
+    'ant palco prox'
+    'leg leg leg';
+  background: rgba(22, 37, 30, 0.94);
+  /* O desfoque tira a leitura do que ficou atrás (a lista e a ficha
+     brigavam com o contador no topo) sem esconder que a tela continua lá. */
+  backdrop-filter: blur(4px);
+  color: #fbfcfa;
+  font-family: Mulish, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  animation: visor-entra 0.16s ease-out;
+}
+
+@keyframes visor-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------- reverter o global */
+
+.visor-foto button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.visor-mono {
+  font-family: 'Geist Mono', ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 0.92em;
+}
+
+/* -------------------------------------------------------------- topo */
+
+.visor-topo {
+  grid-area: topo;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 6px 22px;
+}
+
+.visor-titulo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(247, 249, 247, 0.82);
+}
+
+/* Botão redondo claro sobre o escuro: fechar e as duas setas. */
+.visor-foto .visor-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(247, 249, 247, 0.12);
+  color: #fbfcfa;
+  transition: background 0.12s;
+}
+
+.visor-foto .visor-btn:hover:not(:disabled) {
+  background: rgba(247, 249, 247, 0.24);
+}
+
+.visor-foto .visor-btn:disabled {
+  opacity: 0.22;
+  cursor: default;
+}
+
+.visor-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.visor-foto .visor-fechar {
+  width: 40px;
+  height: 40px;
+}
+
+.visor-seta {
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+}
+
+.visor-seta.ant {
+  grid-area: ant;
+}
+
+.visor-seta.prox {
+  grid-area: prox;
+}
+
+/* -------------------------------------------------------------- palco */
+
+/* A imagem se mede por max-width e max-height, e não por object-fit num
+ * quadro cheio: assim a caixa da <img> é a foto visível, e o clique na tarja
+ * em volta cai no palco, que fecha. */
+.visor-palco {
+  grid-area: palco;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 14px;
+}
+
+.visor-palco img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.visor-palco img.pronta {
+  opacity: 1;
+}
+
+/* Página de documento: fundo de papel atrás do PNG transparente. */
+.visor-palco.pagina img {
+  background: #fbfcfa;
+}
+
+.visor-estado {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(247, 249, 247, 0.85);
+}
+
+.visor-estado.erro {
+  display: grid;
+  gap: 4px;
+  max-width: min(440px, 86%);
+  width: auto;
+  padding: 14px 18px;
+  border-radius: 10px;
+  /* erro pelo tom do fundo, sem tarja lateral (B3, 03/12) */
+  border: 1px solid #e6c9c2;
+  background: #f8ecea;
+  color: #425048;
+  font-size: 13px;
+}
+
+.visor-estado.erro b {
+  color: #1f3d33;
+  font-size: 14.5px;
+}
+
+.visor-giro {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(247, 249, 247, 0.3);
+  border-top-color: #fbfcfa;
+  animation: visor-gira 0.8s linear infinite;
+}
+
+@keyframes visor-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------ legenda */
+
+.visor-legenda {
+  grid-area: leg;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 22px 14px;
+  background: #fbfcfa;
+  border-top: 1px solid #e2e5e1;
+  color: #1f3d33;
+}
+
+.visor-fatos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.visor-tipo {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.visor-texto {
+  font-size: 13.5px;
+  color: #425048;
+  white-space: pre-wrap;
+}
+
+.visor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 12.5px;
+  color: #6f7c74;
+}
+
+.visor-links {
+  display: inline-flex;
+  gap: 16px;
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.visor-links a {
+  color: #2e5446;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.visor-links a + a {
+  color: #77847c;
+}
+
+/* ------------------------------------------------------ tela estreita */
+
+@media (max-width: 640px) {
+  .visor-foto {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+  }
+
+  .visor-foto .visor-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .visor-legenda {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px 12px;
+  }
+}
+
+/* ------------------------------------------------------ mapa ampliado */
+
+/* O mini-mapa da ficha ampliado (MapaDoLugar.tsx): mesmo fundo, mesma
+ * camada (150) e mesmo botão de fechar do visor de fotos; o mapa ocupa o
+ * palco inteiro, com cantos arredondados. Clique no fundo fecha. */
+.visor-mapa {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: rgba(22, 37, 30, 0.94);
+  backdrop-filter: blur(4px);
+  color: #fbfcfa;
+  font-family: Mulish, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  animation: visor-entra 0.16s ease-out;
+}
+
+.visor-mapa button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.visor-mapa-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 10px 22px;
+}
+
+.visor-mapa-nome {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.visor-mapa-legenda {
+  font-size: 12.5px;
+  color: rgba(247, 249, 247, 0.68);
+}
+
+.visor-mapa-acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.visor-mapa .visor-mapa-ir {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fbfcfa;
+  color: #1f3d33;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background 0.12s;
+}
+
+.visor-mapa .visor-mapa-ir:hover {
+  background: #fff;
+}
+
+.visor-mapa .visor-mapa-fechar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(247, 249, 247, 0.12);
+  color: #fbfcfa;
+  transition: background 0.12s;
+}
+
+.visor-mapa .visor-mapa-fechar:hover {
+  background: rgba(247, 249, 247, 0.24);
+}
+
+.visor-mapa-fechar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.visor-mapa .visor-mapa-ir:focus-visible,
+.visor-mapa .visor-mapa-fechar:focus-visible {
+  outline: 3px solid #fbfcfa;
+  outline-offset: 2px;
+}
+
+.visor-mapa-palco {
+  position: relative;
+  min-height: 0;
+  margin: 0 22px 22px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2b3b2f;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.visor-mapa-palco .lugar-mapa {
+  position: absolute;
+  inset: 0;
+}
+
+/* Os botões de zoom do MapLibre herdariam a altura mínima de 48 do
+ * estilos.css global. */
+.visor-mapa .maplibregl-ctrl button {
+  min-height: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .visor-mapa-topo {
+    padding: 10px 12px 8px 16px;
+  }
+
+  .visor-mapa-palco {
+    margin: 0 8px 8px;
+  }
+}
+
+/* Quem pediu menos movimento ao sistema não vê o fundo esmaecer, a foto
+ * aparecer aos poucos nem o anel girando: o "carregando" basta como texto. */
+@media (prefers-reduced-motion: reduce) {
+  .visor-foto,
+  .visor-mapa,
+  .visor-giro {
+    animation: none;
+  }
+
+  .visor-palco img,
+  .visor-foto .visor-btn {
+    transition: none;
+  }
+}
